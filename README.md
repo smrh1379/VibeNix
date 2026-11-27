@@ -31,7 +31,7 @@ python -I tests/test_public_results.py
 
 | Directory | Contents |
 |---|---|
-| [`report/`](report/) | Professor-facing manuscript, including assumptions and departures from the paper |
+| [`report/`](report/) | Report and experimental procedure |
 | [`protocol/`](protocol/) | Frozen task list and selection metadata |
 | [`configs/`](configs/) | Recorded settings and study configurations |
 | [`results/`](results/) | Sanitized outcome rows, cohort timestamps, and resource subtotals |
