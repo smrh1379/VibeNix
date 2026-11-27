@@ -1,0 +1,87 @@
+{
+  "sol62-remote-v1": {
+    "condition": "original",
+    "planned_tasks": 50,
+    "generation_counts": {
+      "saved_package": 42,
+      "generation_failed": 3,
+      "timed_out": 5
+    },
+    "generation_summary_utc": "2026-11-22T22:56:42.881376+00:00",
+    "validation_summary_utc": "2026-11-23T07:35:15.157048+00:00",
+    "validation_state": "complete",
+    "billing": "unknown",
+    "cache_condition": "see study design"
+  },
+  "luna-remote-v1": {
+    "condition": "original",
+    "planned_tasks": 50,
+    "generation_counts": {
+      "saved_package": 38,
+      "generation_failed": 12
+    },
+    "generation_summary_utc": "2026-11-21T10:15:14.186442+00:00",
+    "validation_summary_utc": "2026-11-21T12:39:49.395079+00:00",
+    "validation_state": "complete",
+    "billing": "unknown",
+    "cache_condition": "see study design"
+  },
+  "gpt5nano-all50-v1": {
+    "condition": "original",
+    "planned_tasks": 50,
+    "generation_counts": {
+      "saved_package": 34,
+      "generation_failed": 10,
+      "timed_out": 6
+    },
+    "generation_summary_utc": "2026-11-27T13:14:25.265344+00:00",
+    "validation_summary_utc": "2026-11-27T13:28:33.935267+00:00",
+    "validation_state": "complete",
+    "billing": "unknown",
+    "cache_condition": "see study design"
+  },
+  "sol62-remote-recovery-v1": {
+    "condition": "recovery",
+    "planned_tasks": 9,
+    "generation_counts": {
+      "saved_package": 5,
+      "timed_out": 3,
+      "harness_interrupted": 1
+    },
+    "generation_summary_utc": null,
+    "validation_summary_utc": "2026-11-25T04:57:43.048450+00:00",
+    "validation_state": "complete",
+    "billing": "unknown",
+    "cache_condition": "warm_shared_store"
+  },
+  "luna-remote-recovery-v1": {
+    "condition": "recovery",
+    "planned_tasks": 15,
+    "generation_counts": {
+      "timed_out": 2,
+      "generation_failed": 6,
+      "saved_package": 6,
+      "harness_interrupted": 1
+    },
+    "generation_summary_utc": null,
+    "validation_summary_utc": "2026-11-25T04:32:30.157141+00:00",
+    "validation_state": "complete",
+    "billing": "unknown",
+    "cache_condition": "warm_shared_store"
+  },
+  "gpt5nano-budget32k-v1": {
+    "condition": "response_budget",
+    "planned_tasks": 9,
+    "generation_counts": {
+      "timed_out": 3,
+      "saved_package": 2,
+      "generation_failed": 1,
+      "not_run": 3
+    },
+    "generation_summary_utc": "2026-11-27T20:19:04.843169+00:00",
+    "validation_summary_utc": null,
+    "validation_state": "not_yet_available",
+    "billing": "unknown",
+    "cache_condition": "warm_shared_store"
+  }
+}

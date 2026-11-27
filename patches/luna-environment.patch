@@ -1,0 +1,64 @@
+diff --git a/flake.nix b/flake.nix
+index 50e282c..017b723 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -130,7 +130,7 @@
+             NOOGLE_FUNCTION_NAMES = "${noogleFunctionNames}";
+ 
+             # Path to pre-computed package embeddings
+-            NIXPKGS_EMBEDDINGS = "${packageEmbeddings}/embeddings.pkl";
++            # Research-kit low-memory shell: semantic search is disabled; omit unused embeddings.
+ 
+             # Use only dependencies environment, not the built package, plus torch
+             packages = [
+diff --git a/src/vibenix/model_config.py b/src/vibenix/model_config.py
+index 51abfa5..7c3578a 100644
+--- a/src/vibenix/model_config.py
++++ b/src/vibenix/model_config.py
+@@ -612,11 +612,32 @@ def initialize_model_config(model_settings = None):
+             if not model_settings:
+                 env_settings = load_model_settings_from_env("openai")
+                 model_settings = create_openai_settings(env_settings)
+-            _cached_model = OpenAIChatModel(config["model_name"], provider=provider, settings=model_settings)
++            if os.environ.get("VIBENIX_USE_RESPONSES", "0") == "1":
++                # Research-kit compatibility patch: GPT-6.1 Sol requires Responses for tools.
++                from pydantic_ai.models.openai import OpenAIResponsesModel, OpenAIResponsesModelSettings
++                request_settings = load_model_settings_from_env("openai")
++                allowed = {"max_tokens", "parallel_tool_calls", "openai_reasoning_effort", "timeout", "max_retries"}
++                selected = {k: v for k, v in request_settings.items() if k in allowed}
++                _cached_model = OpenAIResponsesModel(config["model_name"], provider=provider,
++                    settings=OpenAIResponsesModelSettings(**selected))
++            else:
++                _cached_model = OpenAIChatModel(config["model_name"], provider=provider, settings=model_settings)
+ 
+ 
+ def calc_model_pricing(model: str, prompt_tokens: int, completion_tokens: int,
+                        cache_read_tokens: int = 0) -> float:
++    # Research-kit price override: avoid silently recording $0 for unknown models.
++    # This is a PROVISIONAL provider-price estimate, not a verified invoice.
++    import os as _price_os
++    if _price_os.getenv("VIBENIX_INPUT_PRICE_PER_MILLION") is not None:
++        from decimal import Decimal as _D
++        inp = _D(_price_os.environ["VIBENIX_INPUT_PRICE_PER_MILLION"])
++        out = _D(_price_os.environ["VIBENIX_OUTPUT_PRICE_PER_MILLION"])
++        cache = _D(_price_os.environ.get("VIBENIX_CACHE_PRICE_PER_MILLION", str(inp)))
++        cached = min(max(0, int(cache_read_tokens)), max(0, int(prompt_tokens)))
++        return float((_D(int(prompt_tokens) - cached) * inp
++                      + _D(cached) * cache
++                      + _D(int(completion_tokens)) * out) / _D(1000000))
+     try:
+         provider, model_ref = model.split("/", 1)
+         from genai_prices import calc_price, Usage
+diff --git a/src/vibenix/packaging_flow/run.py b/src/vibenix/packaging_flow/run.py
+index a825552..29af290 100644
+--- a/src/vibenix/packaging_flow/run.py
++++ b/src/vibenix/packaging_flow/run.py
+@@ -428,7 +428,7 @@ def package_project(output_dir=None, project_url=None, revision=None, fetcher=No
+     nixpkgs_functions = create_source_function_calls(nixpkgs_path, "nixpkgs_")
+     from vibenix.tools.search_related_packages import get_builder_functions, \
+      _create_find_similar_builder_patterns
+-    find_similar_builder_patterns = _create_find_similar_builder_patterns(use_cache=True)
++    find_similar_builder_patterns = _create_find_similar_builder_patterns(use_cache=get_settings_manager().settings["tools"]["find_similar_builder_patterns"])
+     additional_functions = project_functions + nixpkgs_functions + [get_builder_functions, find_similar_builder_patterns]
+     # Initialize said tools via settings manager
+     get_settings_manager().initialize_additional_tools(additional_functions)

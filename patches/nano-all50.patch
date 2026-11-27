@@ -1,0 +1,410 @@
+diff --git a/flake.nix b/flake.nix
+index 50e282c..017b723 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -130,7 +130,7 @@
+             NOOGLE_FUNCTION_NAMES = "${noogleFunctionNames}";
+ 
+             # Path to pre-computed package embeddings
+-            NIXPKGS_EMBEDDINGS = "${packageEmbeddings}/embeddings.pkl";
++            # Research-kit low-memory shell: semantic search is disabled; omit unused embeddings.
+ 
+             # Use only dependencies environment, not the built package, plus torch
+             packages = [
+diff --git a/src/vibenix/agent.py b/src/vibenix/agent.py
+index df8d848..10fcc6e 100644
+--- a/src/vibenix/agent.py
++++ b/src/vibenix/agent.py
+@@ -454,13 +454,13 @@ def tool_wrapper(original_func):
+         # Estimate tokens from result
+         import tiktoken
+         encoder = tiktoken.encoding_for_model("gpt-4-1106-preview")
+-        tool_in = len(encoder.encode(str(result)))
++        tool_in = len(encoder.encode(str(result), disallowed_special=()))
+         # Estimate tokens str forming: "function_name(arg1, arg2, karg1=value1, ...)"
+         tool_call_str = f"{original_func.__name__}(" + ", ".join(
+             [str(a) for a in args] +
+             [f"{k}={v}" for k, v in kwargs.items()]
+         ) + ")"
+-        tool_out = len(encoder.encode(tool_call_str)) # Call is done as output tokens (reasoning)
++        tool_out = len(encoder.encode(tool_call_str, disallowed_special=())) # Call is done as output tokens (reasoning)
+         
+         get_model_prompt_manager().add_session_tool_usage(original_func.__name__, prompt=tool_in, completion=tool_out)
+         return result
+diff --git a/src/vibenix/ccl_log_safe.py b/src/vibenix/ccl_log_safe.py
+index 79434e1..6b48c07 100644
+--- a/src/vibenix/ccl_log_safe.py
++++ b/src/vibenix/ccl_log_safe.py
+@@ -10,9 +10,10 @@ import traceback
+ from typing import Optional
+ 
+ from .ccl_log import get_logger, close_logger
++from .recovery_process import begin_session, finish_session, record_exception
+ 
+ 
+-def ensure_log_cleanup(signal_name: Optional[str] = None):
++def _log_terminal_usage(signal_name: Optional[str] = None):
+     """Ensure log is properly closed on exit.
+     
+     Args:
+@@ -39,84 +40,33 @@ def ensure_log_cleanup(signal_name: Optional[str] = None):
+ 
+ 
+ def handle_uncaught_exception(exc_type, exc_value, exc_traceback):
+-    """Handle uncaught exceptions by logging them before exit."""
+-    # Don't handle KeyboardInterrupt (let it be handled by signal handler)
+-    if issubclass(exc_type, KeyboardInterrupt):
+-        sys.__excepthook__(exc_type, exc_value, exc_traceback)
+-        return
+-    
+     try:
+-        logger = get_logger()
+-        # Format the exception
+-        exception_str = ''.join(traceback.format_exception(exc_type, exc_value, exc_traceback))
+-        # Log the exception
+-        logger.log_exception(exception_str)
+-        # Log session end with signal indicating exception
+-        # TODO: Get usage from pydantic-ai
+-        logger.log_session_end(
+-            signal="EXCEPTION",
+-            total_cost=None  # TODO: Get from pydantic-ai usage tracking
+-        )
+-        close_logger()
+-    except Exception:
+-        # If logging fails, at least try to print the exception
+-        sys.__excepthook__(exc_type, exc_value, exc_traceback)
+-    
+-    # Exit with error code
+-    import os
+-    os._exit(1)
++        record_exception(exc_value, phase="uncaught")
++        get_logger().log_exception(''.join(traceback.format_exception(exc_type, exc_value, exc_traceback)))
++    finally:
++        try:
++            ensure_log_cleanup("EXCEPTION")
++        finally:
++            import os
++            os._exit(1)
+ 
+ 
+ def setup_safe_logging():
+-    """Set up signal handlers to ensure logs are written on termination."""
+-    # Register cleanup function for normal exit
++    """One session deadline, one terminal usage record, owned-client cleanup."""
++    import os
+     atexit.register(ensure_log_cleanup)
+-    
+-    # Set up global exception handler
+     sys.excepthook = handle_uncaught_exception
+-    
+-    # Handle common termination signals
++
+     def signal_handler(signum, frame):
+-        # Convert signal number to name
+-        signal_name = signal.Signals(signum).name
+-        ensure_log_cleanup(signal_name)
+-        # Re-raise the signal to allow normal termination
++        ensure_log_cleanup(signal.Signals(signum).name)
+         signal.signal(signum, signal.SIG_DFL)
+         signal.raise_signal(signum)
+-    
+-    # Register handlers for common termination signals
++
+     for sig in [signal.SIGTERM, signal.SIGINT]:
+-        try:
+-            signal.signal(sig, signal_handler)
+-        except OSError:
+-            # Some signals may not be available on all platforms
+-            pass
+-    
+-    # Set up timeout (default 1800 seconds = 30 minutes, configurable via env var)
+-    import os
+-    timeout_seconds = int(os.environ.get('VIBENIX_TIMEOUT_SECONDS', '3600'))
+-    
+-    if timeout_seconds > 0:
+-        def timeout_handler():
+-            """Handler for the timeout."""
+-            ensure_log_cleanup("TIMEOUT")
+-            # Force exit the entire process immediately
+-            import os
+-            os._exit(124)  # Exit code 124 is commonly used for timeouts
+-        
+-        # Start the timeout timer
+-        timeout_timer = threading.Timer(float(timeout_seconds), timeout_handler)
+-        timeout_timer.daemon = True  # Ensure it doesn't prevent program exit
+-        timeout_timer.start()
+-        
+-        # Store the timer reference so it can be cancelled if needed
+-        import builtins
+-        if not hasattr(builtins, '_vibenix_timeout_timer'):
+-            builtins._vibenix_timeout_timer = timeout_timer
+-        
+-        # Log that timeout is set
+-        try:
+-            from vibenix.ui.logging_config import logger
+-            logger.info(f"Timeout set to {timeout_seconds} seconds")
+-        except:
+-            pass
++        signal.signal(sig, signal_handler)
++    begin_session(int(os.environ.get('VIBENIX_TIMEOUT_SECONDS', '3600')), _log_terminal_usage)
++
++
++def ensure_log_cleanup(signal_name: Optional[str] = None):
++    """Cancel the deadline and log final usage once, after owned-client cleanup."""
++    finish_session(signal_name)
+diff --git a/src/vibenix/main.py b/src/vibenix/main.py
+index 618dccf..86efcb0 100644
+--- a/src/vibenix/main.py
++++ b/src/vibenix/main.py
+@@ -16,6 +16,7 @@ from functools import wraps
+ import hashlib
+ import json
+ import csv
++from vibenix.recovery_process import record_exception, finish_session, SessionTimeout
+ 
+ config.init()
+ 
+@@ -166,6 +167,8 @@ def run_terminal_ui(maintenance=None, output_dir=None, project_url=None, revisio
+     # Run the packaging flow in background thread (like textual UI)
+     import threading
+ 
++    coordinator_errors = []
++
+     def run_coordinator():
+         try:
+             if maintenance:
+@@ -177,10 +180,13 @@ def run_terminal_ui(maintenance=None, output_dir=None, project_url=None, revisio
+                                revision=revision, fetcher=fetcher,
+                                csv_pname=csv_pname, csv_version=csv_version,
+                                fetcher_content=fetcher_content)
+-        except Exception as e:
+-            logger.error(f"Error in packaging flow: {e}")
+-            import traceback
+-            traceback.print_exc()
++        except BaseException as e:
++            coordinator_errors.append(e)
++            try:
++                record_exception(e, phase="raw-coordinator")
++                logger.error(f"Error in packaging flow: {e}")
++            finally:
++                finish_session("TIMEOUT" if isinstance(e, SessionTimeout) else "EXCEPTION")
+ 
+     coordinator_thread = threading.Thread(target=run_coordinator)
+     coordinator_thread.daemon = True
+@@ -188,6 +194,13 @@ def run_terminal_ui(maintenance=None, output_dir=None, project_url=None, revisio
+ 
+     # Wait for completion
+     coordinator_thread.join()
++    if coordinator_errors:
++        error = coordinator_errors[0]
++        if isinstance(error, SessionTimeout):
++            raise error
++        failure = RuntimeError("Recovery raw coordinator failed")
++        failure.recovery_recorded = True
++        raise failure from error
+ 
+ 
+ def run_textual_ui():
+@@ -420,11 +433,23 @@ def main():
+     except KeyboardInterrupt:
+         logger.info("\nExiting...")
+         sys.exit(0)
++    except SessionTimeout as e:
++        try:
++            record_exception(e, phase="main-timeout")
++        finally:
++            finish_session("TIMEOUT")
++        sys.exit(124)
+     except Exception as e:
+-        logger.error(f"Fatal error: {e}", exc_info=True)
+-        import traceback
+-        traceback.print_exc()
++        try:
++            # Preserve the original coordinator exception artifact if present.
++            if not getattr(e, "recovery_recorded", False):
++                record_exception(e, phase="main")
++            logger.error(f"Fatal error: {e}", exc_info=True)
++        finally:
++            finish_session("EXCEPTION")
+         sys.exit(1)
++    finally:
++        finish_session()
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/src/vibenix/model_config.py b/src/vibenix/model_config.py
+index 51abfa5..6832161 100644
+--- a/src/vibenix/model_config.py
++++ b/src/vibenix/model_config.py
+@@ -612,11 +612,33 @@ def initialize_model_config(model_settings = None):
+             if not model_settings:
+                 env_settings = load_model_settings_from_env("openai")
+                 model_settings = create_openai_settings(env_settings)
+-            _cached_model = OpenAIChatModel(config["model_name"], provider=provider, settings=model_settings)
++            if os.environ.get("VIBENIX_USE_RESPONSES", "0") == "1":
++                # Research-kit compatibility patch: GPT-6.1 Sol requires Responses for tools.
++                from pydantic_ai.models.openai import OpenAIResponsesModel, OpenAIResponsesModelSettings
++                request_settings = load_model_settings_from_env("openai")
++                allowed = {"max_tokens", "parallel_tool_calls", "openai_reasoning_effort", "timeout", "max_retries"}
++                selected = {k: v for k, v in request_settings.items() if k in allowed}
++                _cached_model = OpenAIResponsesModel(config["model_name"], provider=provider,
++                    settings=OpenAIResponsesModelSettings(**selected))
++            else:
++                from vibenix.nano_chat_compat import NanoChatModel
++                _cached_model = NanoChatModel(config["model_name"], provider=provider, settings=model_settings)
+ 
+ 
+ def calc_model_pricing(model: str, prompt_tokens: int, completion_tokens: int,
+                        cache_read_tokens: int = 0) -> float:
++    # Research-kit price override: avoid silently recording $0 for unknown models.
++    # This is a PROVISIONAL provider-price estimate, not a verified invoice.
++    import os as _price_os
++    if _price_os.getenv("VIBENIX_INPUT_PRICE_PER_MILLION") is not None:
++        from decimal import Decimal as _D
++        inp = _D(_price_os.environ["VIBENIX_INPUT_PRICE_PER_MILLION"])
++        out = _D(_price_os.environ["VIBENIX_OUTPUT_PRICE_PER_MILLION"])
++        cache = _D(_price_os.environ.get("VIBENIX_CACHE_PRICE_PER_MILLION", str(inp)))
++        cached = min(max(0, int(cache_read_tokens)), max(0, int(prompt_tokens)))
++        return float((_D(int(prompt_tokens) - cached) * inp
++                      + _D(cached) * cache
++                      + _D(int(completion_tokens)) * out) / _D(1000000))
+     try:
+         provider, model_ref = model.split("/", 1)
+         from genai_prices import calc_price, Usage
+diff --git a/src/vibenix/nix.py b/src/vibenix/nix.py
+index 1092f96..1a2b9f5 100644
+--- a/src/vibenix/nix.py
++++ b/src/vibenix/nix.py
+@@ -1,4 +1,4 @@
+-import subprocess
++from vibenix.recovery_process import run_command
+ 
+ from vibenix import config
+ from vibenix.packaging_flow.model_prompts import evaluate_progress
+@@ -20,10 +20,9 @@ def invoke_build(is_src_attr_only: bool) -> NixBuildResult:
+         target_attr = f"{config.flake_dir}#default"
+     # First, evaluate the flake to get the derivation path
+     # If this fails, it's an evaluation error
+-    eval_result = subprocess.run(
++    eval_result = run_command(
+         ["nix", "path-info", "--derivation", target_attr],
+-        text=True,
+-        capture_output=True
++        kind="eval"
+     )
+     
+     if eval_result.returncode != 0:
+@@ -50,10 +49,9 @@ def invoke_build(is_src_attr_only: bool) -> NixBuildResult:
+     logger.info(f"Building derivation outputs: {derivation_path}^*")
+ 
+     # Build the derivation outputs (not just the derivation file)
+-    build_result = subprocess.run(
++    build_result = run_command(
+         ["nix", "build", "--timeout", config.build_timeout, f"{derivation_path}^*", "--no-link"],
+-        text=True,
+-        capture_output=True
++        kind="build"
+     )
+ 
+     # If build succeeded, return success
+@@ -69,10 +67,9 @@ def invoke_build(is_src_attr_only: bool) -> NixBuildResult:
+         )
+ 
+     # Not a hash mismatch, get logs for build error
+-    log_result = subprocess.run(
++    log_result = run_command(
+         ["nix", "log", f"{derivation_path}^*"],
+-        text=True,
+-        capture_output=True
++        kind="log"
+     )
+     
+     if log_result.returncode != 0:
+@@ -88,7 +85,12 @@ def invoke_build(is_src_attr_only: bool) -> NixBuildResult:
+     return NixBuildResult(
+         success=False,
+         is_src_attr_only=is_src_attr_only,
+-        error=NixError(type=NixErrorKind.BUILD_ERROR, error_message=log_result.stdout)
++        error=NixError(type=NixErrorKind.BUILD_ERROR, error_message=(
++            "=== original nix build stderr ===\n" + build_result.stderr
++            + "\n=== original nix build stdout ===\n" + build_result.stdout
++            + "\n=== supplemental nix log stdout ===\n" + log_result.stdout
++            + "\n=== supplemental nix log stderr ===\n" + log_result.stderr
++        ))
+     )
+ 
+ 
+@@ -230,13 +232,15 @@ def execute_build_and_add_to_stack(updated_code: str) -> Solution:
+     match = re.search(r"For full logs, run '(nix log .+?)'", result.error.error_message) if result.error else None
+     if match:
+         full_log_cmd = match.group(1)
+-        log_result = subprocess.run(
++        log_result = run_command(
+             full_log_cmd.split(),
+-            text=True,
+-            capture_output=True
++            kind="log"
+         )
+         if log_result.returncode == 0:
+-            result.error.error_message = log_result.stdout
++            result.error.error_message += (
++                "\n=== supplemental full nix log stdout ===\n" + log_result.stdout
++                + "\n=== supplemental full nix log stderr ===\n" + log_result.stderr
++            )
+     out_path = get_build_output_path() if result.success else None
+     solution = Solution(code=updated_code, commit_hash=commit_hash,
+         result=result, out_path=out_path, error_index=len(config.solution_stack))
+@@ -252,11 +256,10 @@ def revert_packaging_to_solution(solution: Solution) -> None:
+ 
+ def check_syntax(code: str) -> Optional[str]:
+     """Try to parse the Nix code to check for syntax errors."""
+-    parse_result = subprocess.run(
++    parse_result = run_command(
+         ["nix-instantiate", "--parse-only", "-"],
+         input=code,
+-        text=True,
+-        capture_output=True
++        kind="eval"
+     )
+     
+     if parse_result.returncode != 0:
+@@ -269,10 +272,9 @@ def run_formatter():
+     from vibenix.flake import get_package_path
+     file_path = get_package_path()
+     with open(file_path, 'r') as f:
+-        format_result = subprocess.run(
++        format_result = run_command(
+             ["nixfmt"],
+-            text=True,
+-            capture_output=True,
++            kind="eval",
+             input=f.read()
+         )
+     if format_result.returncode != 0:
+@@ -287,11 +289,10 @@ def run_formatter():
+ 
+ def get_build_output_path() -> Optional[str]:
+     """Get the output path of the built package."""
+-    eval_result = subprocess.run(
++    eval_result = run_command(
+         ["nix", "eval", "--raw", ".#default.outPath"],
+-        text=True,
+         cwd=config.flake_dir,
+-        capture_output=True
++        kind="eval"
+     )
+     
+     if eval_result.returncode != 0:
+diff --git a/src/vibenix/packaging_flow/run.py b/src/vibenix/packaging_flow/run.py
+index a825552..29af290 100644
+--- a/src/vibenix/packaging_flow/run.py
++++ b/src/vibenix/packaging_flow/run.py
+@@ -428,7 +428,7 @@ def package_project(output_dir=None, project_url=None, revision=None, fetcher=No
+     nixpkgs_functions = create_source_function_calls(nixpkgs_path, "nixpkgs_")
+     from vibenix.tools.search_related_packages import get_builder_functions, \
+      _create_find_similar_builder_patterns
+-    find_similar_builder_patterns = _create_find_similar_builder_patterns(use_cache=True)
++    find_similar_builder_patterns = _create_find_similar_builder_patterns(use_cache=get_settings_manager().settings["tools"]["find_similar_builder_patterns"])
+     additional_functions = project_functions + nixpkgs_functions + [get_builder_functions, find_similar_builder_patterns]
+     # Initialize said tools via settings manager
+     get_settings_manager().initialize_additional_tools(additional_functions)

@@ -1,0 +1,21 @@
+{
+  "run_label": "sol62-remote-v1",
+  "model_id": "cx/gpt-6.2-sol",
+  "api_mode": "chat",
+  "local_endpoint": "http://127.0.0.1:20128/v1",
+  "remote_loopback_endpoint": "http://127.0.0.1:20129/v1",
+  "sample": "protocol/selected_tasks.csv",
+  "sample_size": 50,
+  "sample_sha256": "6e61160bc77c064844bdb891e219226c231ad1010a0ee92e76ed73be42690894",
+  "reference_generation_label": "luna-remote-v1",
+  "vibenix_commit": "9f5bac88d5e80166cbcfb9b0f24555110e845624",
+  "same_agent_settings_as_luna": true,
+  "model_settings": {"parallel_tool_calls": false, "max_tokens": 8192},
+  "session_timeout_seconds": 3600,
+  "outer_timeout_seconds": 3900,
+  "generation_build_timeout_seconds": 420,
+  "pricing": "UNKNOWN_NOT_FREE",
+  "credentials_included": false,
+  "status": "PREPARED_BLOCKED_LOW_SERVER_DISK",
+  "integrity_note": "Separate model cohort. Preserve original Luna evidence and all failures. Shared cache and repaired isolation differ from early Luna conditions; disclose in comparison. No builds until disk and database safety checks pass."
+}

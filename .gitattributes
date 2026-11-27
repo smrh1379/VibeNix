@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.docx binary
+# Byte-sensitive inputs verified by the study helpers
+/patches/*.patch -text
+/protocol/selected_tasks.csv -text
+/protocol/sample_metadata.json -text
+/configs/*.json -text
