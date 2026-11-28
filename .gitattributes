@@ -9,4 +9,6 @@
 /patches/*.patch -text
 /protocol/selected_tasks.csv -text
 /protocol/sample_metadata.json -text
+/protocol/historical/sample_metadata.json -text whitespace=cr-at-eol
+/protocol/historical/planned_trials.csv -text whitespace=cr-at-eol
 /configs/*.json -text

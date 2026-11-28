@@ -5,6 +5,7 @@ import json
 import sys
 import unittest
 from collections import Counter
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +28,59 @@ class PublicResultsTests(unittest.TestCase):
                                     'Nano': (34, 50, 24, 24, 37)})
         self.assertEqual(cumulative, {'Sol': (46, 50, 32, 32, 37),
                                       'Luna': (41, 50, 29, 29, 37)})
+
+    def test_frozen_sample_and_execution_counts(self):
+        protocol = ROOT / 'protocol'
+        sample = json.loads((protocol / 'sample_metadata.json').read_text(encoding='utf-8'))
+        current = sample['execution_summary']
+        self.assertNotIn('trial_count', sample)
+        self.assertNotIn('planned_trials_sha256', sample)
+        self.assertEqual(sample['sample_size'], len(self.tasks))
+        self.assertEqual(sample['task_ids_in_selection_order'], list(map(int, self.tasks)))
+        self.assertEqual(hashlib.sha256((protocol / 'selected_tasks.csv').read_bytes()).hexdigest(),
+                         sample['selected_tasks_sha256'])
+        self.assertEqual(current['primary_configurations'], len(ORIGINAL))
+        self.assertEqual(current['primary_attempts'], sum(r['cohort'] in ORIGINAL.values() for r in self.rows))
+        self.assertEqual(current['recovery_attempts'], sum(r['cohort'] in RECOVERY.values() for r in self.rows))
+        self.assertEqual(current['response_budget_attempts'], sum(r['cohort'] == FOLLOWUP for r in self.rows))
+        self.assertEqual(current['task_outcome_records'], len(self.rows))
+        historical_path = protocol / sample['historical_plan']
+        historical = json.loads(historical_path.read_bytes())
+        manifest = historical_path.with_name('planned_trials.csv')
+        self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(), historical['planned_trials_sha256'])
+        self.assertEqual(historical['selected_tasks_sha256'], sample['selected_tasks_sha256'])
+        with manifest.open(newline='', encoding='utf-8') as stream:
+            planned = list(csv.DictReader(stream))
+        self.assertEqual(len(planned), historical['trial_count'])
+        self.assertEqual({r['status'] for r in planned}, {'NOT_RUN'})
+        self.assertEqual(len({r['model_id'] for r in planned}), 5)
+
+    def test_luna_interruption_correction(self):
+        resource = json.loads((ROOT / 'results/resource-accounting.json').read_bytes(), parse_float=Decimal)
+        timing = json.loads((ROOT / 'results/supporting/final-timing-token-pricing-comparison.json').read_bytes(),
+                            parse_float=Decimal)
+        scenario = resource['reference_price_scenarios']
+        luna = scenario['models']['luna']
+        historical = luna['all_in_known_before_interruption_correction']
+        corrected = luna['corrected_combined_known']
+        self.assertEqual(luna, timing['models']['luna'])
+        self.assertNotIn('all_in_known', luna)
+        self.assertEqual((historical['input'], historical['output'], historical['reference_usd']),
+                         (6881419, 203958, Decimal('0.7901209')))
+        self.assertEqual((corrected['input'], corrected['output'], corrected['reference_usd']),
+                         (7308958, 221291, Decimal('0.8415413')))
+        correction = resource['luna_interruption_accounting_correction']
+        for key in ('extra_archived_logs', 'extra_recorded_input', 'extra_recorded_output',
+                    'runner_time_correction'):
+            self.assertEqual(correction[key], timing['luna_interruption_accounting_correction'][key])
+        for field in ('input', 'output'):
+            self.assertEqual(corrected[field], historical[field] + correction[f'extra_recorded_{field}'])
+        self.assertEqual(corrected['total'], corrected['input'] + corrected['output'])
+        self.assertIsNone(corrected['runner_seconds'])
+        _, input_rate, _, _, output_rate = next(row for row in scenario['standard_pricing_rows']
+                                                  if row[0] == 'gpt-6-luna')
+        self.assertEqual(corrected['reference_usd'],
+                         (corrected['input'] * input_rate + corrected['output'] * output_rate) / 10**6)
 
     def test_matched_tasks_and_eligibility(self):
         eligible_sets = []

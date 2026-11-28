@@ -7,7 +7,7 @@
 \renewcommand{\arraystretch}{1.12}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\na}{\textemdash}
-\newcommand{\repo}{\url{https://github.com/smrh1379/VibeNix/tree/research/reproduction-package}}
+\newcommand{\repo}{\url{https://github.com/smrh1379/VibeNix}}
 \hypersetup{pdftitle={Agentic Nix Packaging on a Fixed NixBench Subset},pdfauthor={Seyed Mohammadreza Hosseini}}
 \title{Agentic Nix Packaging on a Fixed NixBench Subset\\[3pt]\large A Partial Replication of Vibenix with Harness Recovery and Response-Budget Analysis}
 \author{Seyed Mohammadreza Hosseini}
@@ -16,7 +16,7 @@
 \pagestyle{plain}
 
 \begin{abstract}
-We partially replicated the Table~4 evaluation protocol of Vibenix with three configurations on the same 50 NixBench tasks. Sol, Luna, and nano saved 42, 38, and 34 recipes and passed Base validation on 30, 25, and 24 of 37 eligible tasks, respectively. On these exact tasks, archived and fresh GPT-5-nano each saved 34 recipes, but disagreed on ten tasks. In a separate recovery experiment, the repaired harness allowed Sol to finish a task that had previously stopped in the tokenizer. Counting success on either attempt, Sol gained four saved tasks and two validation passes. Another attempt and a warm store prevent us from assigning those gains to the repair alone. In a separate follow-up on nine tasks that had exhausted nano's original response allowance, the larger allowance yielded three saved recipes and one validation pass among four eligible tasks.
+This study partially replicates the evaluation protocol in Table~4 of Vibenix by testing three model configurations on the same 50 NixBench tasks. Sol, Luna, and nano saved 42, 38, and 34 recipes and passed Base validation on 30, 25, and 24 of 37 eligible tasks, respectively. On these exact tasks, archived and fresh GPT-5-nano each saved 34 recipes, but disagreed on ten tasks. In a separate recovery experiment, the repaired harness allowed Sol to finish a task that had previously stopped in the tokenizer. Counting success on either attempt, Sol gained four saved tasks and two validation passes. Another attempt and a warm store prevent us from assigning those gains to the repair alone. In a separate follow-up on nine tasks that had exhausted nano's original response allowance, the larger allowance yielded three saved recipes and one validation pass among four eligible tasks.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -36,18 +36,18 @@ We selected 50 of the 267 NixBench tasks used in Table~4 \cite{monis,artifacts}.
 \caption{Recorded serving configurations for the fresh study.}
 \label{tab:models}
 \centering
-\begin{tabularx}{\linewidth}{@{}l l Y l@{}}
+\begin{tabularx}{\linewidth}{@{}l l l Y@{}}
 \toprule
-Label & Model name & Serving route & API \\
+Label & Model name & Requested model ID & Chat client \\
 \midrule
-Sol & GPT-6.2 Sol & Shared private OpenAI-compatible route & Chat \\
-Luna & GPT-6 Luna [1m] & Same route & Chat \\
-Nano & GPT-5-nano & Same route; compatibility-adjusted client & Chat (SSE) \\
+Sol & GPT-6.2 Sol & \code{cx/gpt-6.2-sol} & Standard \\
+Luna & GPT-6 Luna [1m] & \code{cx/gpt-6-luna[1m]} & Standard \\
+Nano & GPT-5-nano & \code{openai/gpt-5-nano} & Compatibility-adjusted (SSE) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Table~\ref{tab:models} describes the executed runs, not the preliminary configuration. An earlier configuration proposed GPT-6.1 Sol through the Responses API; the actual run used GPT-6.2 Sol through Chat. Model names omit serving prefixes; the experiment configurations retain the exact request identifiers. The gateway's underlying model snapshots and route-level prices were not independently verified. All three original configurations used 8,192 tokens per response, the provider's default reasoning setting, parallel tool calls disabled, and a ceiling of 20 build iterations. The larger nano allowance was introduced only in the separate follow-up.
+Table~\ref{tab:models} describes the executed runs, not the preliminary configuration. An earlier configuration proposed GPT-6.1 Sol through the Responses API; the actual run used GPT-6.2 Sol through Chat. All three runs used the same private OpenAI-compatible gateway. The exact request identifiers are routing labels; the gateway's underlying model snapshots and route-level prices were not independently verified. All three original configurations used 8,192 tokens per response, the provider's default reasoning setting, parallel tool calls disabled, and a ceiling of 20 build iterations. The larger nano allowance was introduced only in the separate follow-up.
 
 All three configurations faced the same tasks, but the execution conditions differed. Sol used an earlier harness, Luna's first 18 recorded outcomes predated the build-user isolation fix, and nano required a compatibility-adjusted Chat client and the repaired harness. We therefore treat the results as a matched-task comparison rather than a strictly controlled model-only comparison. Two infrastructure interruptions for nano's first task were preserved separately before an authorized compatibility attempt; the 50-task nano row reports the effective outcomes, not 50 first physical requests.
 
@@ -119,6 +119,28 @@ Nano, 8,192-token cohort & 34/50 (68.0\%) & 24/37 (64.9\%) & 24/37 (64.9\%) \\
 Sol had the most reference passes in these runs, while Luna and nano differed by one. Luna and nano shared 23 Base passes; two tasks passed only under Luna and one only under nano. Sol and Luna shared 25 passes, with five Sol-only and no Luna-only passes. Sol and nano shared 23, with seven Sol-only and one nano-only. The marginal 95\% Wilson intervals for Base were 65.8--90.5\%, 51.5--80.4\%, and 48.8--78.2\%, respectively. They describe sampling uncertainty, not differences in the execution environment.
 
 Two of nano's saved recipes, \code{price-parser} and \code{synology-srm}, failed the reference import checks. The first could not import \code{attr}; the second could not import its own module. Sol saved \code{kserve-storage}, but its reference check exposed a Python environment mismatch. In each case, there was a recipe to evaluate, unlike a run that stopped before saving.
+
+\subsection{Comparison with the original Table~4 models}
+GPT-5-nano was the only original model rerun: the follow-up was scoped to one historical comparator available through the study's gateway, alongside the new Sol and Luna configurations. The other three original models are shown for context, not as fresh runs.
+
+\begin{table}[!htbp]
+\caption{Published Table~4 rates and recipe saves on the matched subset. Published Base and Additional rates use 200 eligible tasks. The save counts in the last two columns use the same 50 task IDs.}
+\label{tab:paper-context}
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+Model & \shortstack{Published build\\(267 tasks)} & \shortstack{Published Base /\\Additional} & \shortstack{Archived saves\\(50 tasks)} & \shortstack{Fresh saves\\(50 tasks)} \\
+\midrule
+GPT-5-mini & 93.3\% & 76.5\% / 74.0\% & 47/50 & \na \\
+GPT-5-nano & 70.5\% & 65.0\% / 63.0\% & 34/50 & 34/50 \\
+GPT-OSS-120B & 89.1\% & 81.5\% / 79.5\% & 43/50 & \na \\
+Claude Haiku 4.5 & 94.0\% & 88.5\% / 86.0\% & 46/50 & \na \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:paper-context} separates the published full-benchmark rates \cite{monis} from archived and fresh saves on the matched subset. A dash indicates that the model was not rerun. Reference validation in the fresh study uses the 37 eligible tasks, rather than all 50 selected tasks or the 200 eligible tasks in the paper. The full-benchmark rates therefore provide context, not a paired estimate of performance change.
 
 \subsection{Archived and fresh GPT-5-nano on the same tasks}
 \begin{table}[!htbp]
@@ -305,7 +327,7 @@ On the fixed subset, Sol, Luna, and nano passed Base validation on 30, 25, and 2
 \appendices
 \section{Reproducibility and Artifact Availability}
 \label{app:repro}
-The published package contains the frozen sample, configurations, source changes, accounting and validation code, and sanitized task outcomes: \repo. It supports offline recomputation of the tables without model calls. Replaying a live experiment also requires a compatible serving route, Nix sandboxing, and the complete run evidence. The public outcome export does not contain private deployment information or raw logs.
+The published package contains the frozen sample, configurations, source changes, accounting and validation code, and sanitized task outcomes: \repo. It supports offline recomputation of the outcome summaries without model calls. Timing, token use, and reference-pricing tables are supplied separately as supporting JSON. Replaying a live experiment also requires a compatible serving route, Nix sandboxing, and the complete run evidence. The public outcome export does not contain private deployment information or raw logs.
 
 For each task, we joined the seed, task ID, package name, and version with vertical bars, encoded the result as UTF-8, and computed its SHA-256 digest. We sorted the digests lexicographically and took the first 50. The exact seed is recorded in \path{protocol/sample_metadata.json}. Table~\ref{tab:repro} records the reproduction settings. The historical Nixpkgs base is task-specific: the pinned dataset used in this study supplies the base through its target-bump field. That revision and the separate reference revision are both in the supplementary task CSV.
 
