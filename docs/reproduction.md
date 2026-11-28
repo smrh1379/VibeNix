@@ -35,6 +35,8 @@ The manuscript describes the experimental choices in prose. The exact source rev
 | Independent validation | [`validate_luna_study.py`](../scripts/validate_luna_study.py), [`validate_nano_budget_study.py`](../scripts/validate_nano_budget_study.py), [`prepare_reference_task.py`](../scripts/prepare_reference_task.py), and [`run_pinned_validator_task.py`](../scripts/run_pinned_validator_task.py) |
 | Recorded source changes | [`patches/`](../patches/); the helper modules copied into the Vibenix checkout are [`recovery_process.py`](../scripts/recovery_process.py) and [`nano_chat_compat.py`](../scripts/nano_chat_compat.py) |
 
+The [Sol preflight configuration](../configs/sol62_study_preflight.json) records an earlier preparation stage for `sol62-remote-v1`. Its low-disk status and launch checks describe that stage, not the outcome of the run. The [cohort record](../results/cohorts.json) captures the completed generation run: 42 saved recipes, 3 generation failures, and 5 timeouts across 50 tasks. Validation was completed separately.
+
 The public setup helper defaults to printing the source revisions and planned clone operations. To download the pinned public sources into the ignored `work/` directory, run `python -I scripts/setup_sources.py --execute`. This downloads source code but makes no model calls. A separate checkout at the pinned Vibenix revision is required for `patch_recovery_harness.py`; it refuses to patch the reference checkout in `work/vibenix`. The tool previews its changes unless `--execute` is provided. In this export it locates the preserved base patch under `patches/` rather than in the original run directory.
 
 ## 3. Test the exported code

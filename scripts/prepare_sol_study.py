@@ -33,7 +33,7 @@ if check.returncode==0:
 actual=subprocess.check_output(['git','-C',str(WORK/'vibenix'),'diff','--','flake.nix','src/vibenix/model_config.py','src/vibenix/packaging_flow/run.py'],text=True)
 if hashlib.sha256(actual.encode()).hexdigest()!=proof['patch_sha256']:
     raise RuntimeError('Sol implementation patch differs from Luna implementation')
-config=json.loads((ROOT/'configs/sol62_study.json').read_text())
+config=json.loads((ROOT/'configs/sol62_study_preflight.json').read_text())
 if config['model_id']!='cx/gpt-6.2-sol' or config['sample_size']!=50:
     raise RuntimeError('Unexpected model or sample')
 plan={'run_label':LABEL,'model_id':config['model_id'],'api_mode':'chat','upstream_endpoint':config['local_endpoint'],'remote_loopback_endpoint':config['remote_loopback_endpoint'],'task_ids':[t['task_id'] for t in load_tasks()],'task_count':50,'selected_tasks_sha256':sha256(ROOT/'protocol/selected_tasks.csv'),'settings_sha256':sha256(ROOT/'configs/optimized_vibenix_settings.json'),'vibenix_commit':AGENT_COMMIT,'artifact_commit':ARTIFACT_COMMIT,'implementation_patch_sha256':proof['patch_sha256'],'max_tokens':8192,'parallel_tool_calls':False,'session_timeout_seconds':3600,'build_timeout_seconds':420,'outer_timeout_seconds':3900,'cache_condition':'Post approved Nix GC; existing roots and protected runtime retained. NOT cache-matched to Luna. Shared store can warm throughout cohort.','cost_status':'unknown_not_free','infrastructure_policy':'Stop on transport/setup/error or missing usage; preserve and inspect before retry. Do not silently count as model failure.','luna_generation_unchanged':True}
