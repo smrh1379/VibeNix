@@ -2,7 +2,7 @@
 
 This repository accompanies a partial replication of the evaluation protocol in [Table 4 of Vibenix](https://arxiv.org/abs/2610.24712v2). We ran Sol, Luna, and nano on the same 50 NixBench tasks and evaluated their outputs separately from generation. It is not a rerun of the full benchmark or a comparison in which only the model changed.
 
-**Read the report:** [PDF](report/vibenix-table4-research-report.pdf) · [LaTeX source](report/vibenix-table4-research-report.tex)
+**Read the report:** [PDF](report/Hosseini_vibenix-research-report.pdf) · [LaTeX source](report/vibenix-table4-research-report.tex)
 
 **Inspect the evidence:** [Task outcomes](results/task-outcomes.csv) · [Cohort status and dates](results/cohorts.json) · [Resource accounting](results/resource-accounting.json)
 

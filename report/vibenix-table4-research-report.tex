@@ -16,7 +16,7 @@
 \pagestyle{plain}
 
 \begin{abstract}
-This study partially replicates the evaluation protocol in Table~4 of Vibenix by testing three model configurations on the same 50 NixBench tasks. Sol, Luna, and nano saved 42, 38, and 34 recipes and passed Base validation on 30, 25, and 24 of 37 eligible tasks, respectively. On these exact tasks, archived and fresh GPT-5-nano each saved 34 recipes, but disagreed on ten tasks. In a separate recovery experiment, the repaired harness allowed Sol to finish a task that had previously stopped in the tokenizer. Counting success on either attempt, Sol gained four saved tasks and two validation passes. Another attempt and a warm store prevent us from assigning those gains to the repair alone. In a separate follow-up on nine tasks that had exhausted nano's original response allowance, the larger allowance yielded three saved recipes and one validation pass among four eligible tasks.
+This study partially replicates the evaluation protocol in Table~4 of Vibenix by testing three model configurations on the same 50 NixBench tasks. Sol, Luna, and nano saved 42, 38, and 34 recipes and passed Base validation on 30, 25, and 24 of 37 eligible tasks, respectively. On these exact tasks, archived and fresh GPT-5-nano each saved 34 recipes, but disagreed on ten tasks. After the harness repair, Sol saved a recipe and passed validation on a task whose initial attempt stopped during token accounting. Counting success on either attempt, Sol gained four saved tasks and two validation passes. The second attempt and the warm store prevent us from attributing those gains to the repair alone. In a separate follow-up at a higher response allowance, nano saved three recipes on nine tasks that had exhausted the original allowance, and passed validation on one of four eligible tasks.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -207,7 +207,7 @@ Five Sol recovery saves added four new tasks because \code{kserve-storage} had a
 The evidence is clearest for \code{openai-harmony}. The tokenizer repair addresses the specific exception in the initial trace, and the recovery attempt produced a recipe that passed the reference checks. We did not run second attempts under the old harness as a control. Another generation attempt, the warmer store, and new command bounds could also affect which recipes were saved. The experiment measures coverage after repair and recovery, not the patch's effect on first-attempt rates.
 
 \section{Nano Response-Budget Follow-up}
-Nine initial nano attempts stopped after exhausting the 8,192-token \emph{response} allowance before a usable reply. The allowance covers reasoning and visible output; the logs did not show that the input exceeded the context window. Before the original cohort we corrected the Chat interface by using streaming responses with terminal usage and omitting the parallel-tool flag on requests without tools. We preserved the original results and ran the nine selected tasks under a separate 32,768-token response cap. The model, route, prompts, reasoning defaults, and time and iteration limits remained unchanged. The shared store was warm. These were new opportunities on selected failures, not a randomized test of response budgets.
+Nine initial nano attempts stopped after exhausting the 8,192-token \emph{response} allowance before a usable reply. The allowance covers reasoning and visible output; the logs did not show that the input exceeded the context window. Before the original cohort we corrected the Chat interface by using streaming responses with terminal usage and omitting the parallel-tool flag on requests without tools. We preserved the original results and ran the nine selected tasks under a separate 32,768-token response cap. The requested model ID, serving route, prompts, and time and iteration limits were unchanged, and reasoning effort remained unconfigured. We could not independently verify the effective reasoning setting through the gateway. The shared Nix store was warm. These were new opportunities on selected failures, not a randomized test of response budgets.
 
 \begin{table}[!htbp]
 \caption{Completed 32,768-token nano follow-up. Generation and validation finished on 27 November 2026. A dash indicates no reference checks.}
@@ -296,7 +296,7 @@ Archived original interruptions & 455,201 & 18,130 & 0.0546 & 336,099 & 6,794 & 
 
 The interruption row for Luna includes six archived partial records omitted from the earlier subtotal: 427,539 input and 17,333 output tokens. We did not substitute their session times for missing runner times. Some Sol and Luna interruptions lack terminal usage; two earlier nano compatibility interruptions do as well. Missing usage is unknown, not zero. The serving route's actual charges were not verified, and we cannot conclude which model was cheaper in practice.
 
-\subsection{Efficiency on tasks successfully completed by both models}
+\subsection{Resource use on tasks saved by both configurations}
 \begin{table}[!htbp]
 \caption{Resource use on the 37 initial tasks saved by both Luna and Sol. This subset is selected on generation success, not validation.}
 \label{tab:efficiency}
@@ -315,44 +315,51 @@ Reference-price estimate & \$0.1774 & \$2.6465 \\
 On these shared successes, Sol used 26.0\% fewer combined tokens but took 16.601 seconds longer in aggregate, a difference of about 0.24\%. Its reference-rate estimate was 14.9 times Luna's. Token use, session time, and estimated cost therefore tell different stories. This subset excludes tasks that either model did not save, so it does not replace the full-cohort comparison.
 
 \section{Discussion and Limitations}
-Before inspecting the \code{openai-harmony} log, all we knew was that no recipe had been saved. Inspection showed that the process stopped while counting tokens, before the recipe could be judged. This is different from \code{kserve-storage}, where the evaluator reached a concrete Python environment mismatch. The original nonsave and failed-check outcomes are both useful; recording their causes separately tells us what to fix.
+\subsection{Implications for resource-aware packaging}
+The token-use comparison reverses when moving from the shared-save subset to the full effective 50-task cohort. Counting input and output tokens together, Sol used 26\% fewer on the 37 tasks where both configurations saved a recipe, but 2.50 times as many across all 50 tasks. Attempts that saved nothing accounted for 73.2\% of Sol's recorded tokens and 60.5\% of Luna's, and for 64.5\% and 72.7\% of their recorded runner time, respectively. One Sol timeout, \code{uhhyou-plugins}, accounted for \$6.77 of the \$22.19 initial-cohort reference-price estimate. The shared-success comparison tells us how much work each configuration did on tasks where both saved a recipe. It leaves out much of the work the agent did while trying to produce one.
 
-The matched sample compares the same tasks, not identical serving systems or experimental histories. Differences in cache state, harness behavior, and the serving route limit causal attribution; the one-pass difference between Luna and nano is too small to support a general ranking. Public-task exposure was not measured. Likewise, the historical nano archive cannot support a paired validation comparison without task-level judgments. Validation on the fresh tasks measures the checks represented by the references, not all runtime behavior.
+A similar distinction matters for validation. Of the 32 eligible model--task outcomes that did not pass Base validation across the three initial configurations, 26 had no saved recipe to evaluate. The other six had recipes that did not pass the reference checks. The \code{openai-harmony} attempt stopped in token accounting, before it could save a recipe. For \code{kserve-storage}, both Sol recipes explicitly used \code{python312Packages}, but the reference pytest hook ran under Python 3.13 and could not import pytest. The Luna recovery recipe and the nano follow-up recipe used \code{python3Packages} and passed both checks. They also differed in how they handled dependencies, so the comparison does not isolate the effect of the Python package set. The two cases point to different fixes: keep a harness error from ending generation, and check that a saved recipe uses a Python environment compatible with the target package set.
 
-To estimate the harness effect, a stronger design would assign matched tasks comparable second opportunities under both harness versions and control the cache and serving route. A budget study would assign the response cap before observing failures. These experiments answer two practical questions: which previously unsuccessful tasks could be recovered after repairing the harness, and which tasks could produce a recipe when given a larger response allowance?
+One question is whether repeated build errors can tell the agent when to change approach or stop. The nano follow-up illustrates why monitoring the response allowance alone is not enough: with the larger allowance, the six attempts that still produced no recipe reached either the session deadline or the iteration limit. A useful test of a progress-based stopping rule would count both the resources saved and the recipes lost by stopping too early. The present runs do not tell us how much work such a rule could have avoided.
+
+\subsection{Limits of the comparison}
+The matched sample compares the same tasks, not identical serving systems or experimental histories. Differences in cache state, harness behavior, and the serving route limit causal attribution; the one-pass difference between Luna and nano is too small to support a general ranking. Public-task exposure was not measured. The historical nano archive cannot support a paired validation comparison without task-level judgments. Validation on the fresh tasks measures the checks represented by the references, not all runtime behavior.
+
+To estimate the harness effect, a stronger design would give matched tasks comparable second opportunities under both harness versions while controlling cache state and the serving route. To estimate the effect of the response allowance, it would assign the cap before observing failures rather than rerun only tasks that exhausted it.
 
 \section{Conclusion}
-On the fixed subset, Sol, Luna, and nano passed Base validation on 30, 25, and 24 of 37 eligible tasks, with the same Additional counts. Archived and fresh nano saved the same number of recipes but disagreed on ten tasks. Separate recovery increased validated coverage to 32/37 for Sol and 29/37 for Luna without changing the original outcomes. The token-accounting crash illustrates why harness evidence matters when interpreting a nonsave. The gain from the patch alone and the actual provider costs remain unknown. In the separate budget follow-up, nano saved three of nine recipes and passed both reference checks on one of four eligible tasks. These results leave the original 50-task scores unchanged.
+On the fixed subset, Sol, Luna, and nano passed Base validation on 30, 25, and 24 of 37 eligible tasks, with the same Additional counts. Archived and fresh nano saved the same number of recipes but disagreed on ten tasks. Separate recovery increased validated coverage to 32/37 for Sol and 29/37 for Luna without changing the original outcomes. The token-accounting crash illustrates why harness evidence matters when interpreting a nonsave. The gain from the patch alone and the actual provider costs remain unknown. In the separate budget follow-up, nano saved three of nine recipes and passed both reference checks on one of four eligible tasks. The resource analysis also shows why the comparison set matters: Sol's token advantage on shared saves reversed across the full effective cohort. Most eligible non-passes occurred before a recipe was available for validation, highlighting the value of reporting generation and validation outcomes separately.
 
 \appendices
 \section{Reproducibility and Artifact Availability}
 \label{app:repro}
 The published package contains the frozen sample, configurations, source changes, accounting and validation code, and sanitized task outcomes: \repo. It supports offline recomputation of the outcome summaries without model calls. Timing, token use, and reference-pricing tables are supplied separately as supporting JSON. Replaying a live experiment also requires a compatible serving route, Nix sandboxing, and the complete run evidence. The public outcome export does not contain private deployment information or raw logs.
 
-For each task, we joined the seed, task ID, package name, and version with vertical bars, encoded the result as UTF-8, and computed its SHA-256 digest. We sorted the digests lexicographically and took the first 50. The exact seed is recorded in \path{protocol/sample_metadata.json}. Table~\ref{tab:repro} records the reproduction settings. The historical Nixpkgs base is task-specific: the pinned dataset used in this study supplies the base through its target-bump field. That revision and the separate reference revision are both in the supplementary task CSV.
+For each task, we joined the seed, task ID, package name, and version with vertical bars, encoded the result as UTF-8, and computed its SHA-256 digest. We sorted the digests lexicographically and took the first 50. The exact seed is recorded in \path{protocol/sample_metadata.json}. Table~\ref{tab:repro} lists the Nix build environment. The repository's reproduction guide lists the source revisions and patches. The supplementary task CSV records the historical Nixpkgs base and the reference revision for each task.
 
 \begin{table}[!htbp]
-\caption{Reproduction settings and artifact locations. Exact identifiers are collected here rather than in the main narrative.}
+\caption{Nix build and validation environment. Host specifications were checked after the runs.}
 \label{tab:repro}
 \centering
 \small
-\begin{tabularx}{\linewidth}{@{}lY@{}}
+\begin{tabular}{@{}ll@{}}
 \toprule
-Item & Recorded setting \\
+Parameter & Value \\
 \midrule
-Vibenix source & \code{9f5bac88d5e80166cbcfb9b0f24555110e845624} \\
-Local patches & Exact files and SHA-256 fingerprints by cohort: \path{patches/SHA256SUMS} and \path{patches/README.md} \\
-Vibepkgs artifacts & \code{9caa6dec2d87c326ae3ec87e15b613edc3a4b353} \\
-Nixpkgs bases & Per task; see \code{protocol/selected\_tasks.csv} and the pinned dataset \\
-Validation client & Stable Nix 2.28.3 for prepared historical sources \\
-Run host & Ubuntu, \code{x86\_64-linux}; exact release, CPU model and RAM were not verified \\
-Generation setup & Sol setup recorded Nix 2.18.1; this is not the validation client version \\
-Concurrency & One task at a time; sequential reference validation; Nix configured for one build job with two cores \\
-Isolation & Dedicated build accounts after the isolation fix; sandbox on, fallback off \\
-Workspace and cache & Separate task workspaces; shared warm Nix store; no per-task cold reset \\
-Public reproduction & \code{results/task-outcomes.csv}; \code{scripts/summarize\_public\_results.py}; \code{docs/reproduction.md} \\
+Operating system & Ubuntu 24.04.5 LTS \\
+CPU architecture & \code{x86\_64} \\
+CPU model & Intel Xeon E5-2670 v2 (2.50 GHz) \\
+Virtual CPUs (KVM) & 32 \\
+RAM (guest-reported) & 61.8 GiB \\
+\addlinespace
+Nix version (Sol setup) & 2.18.1 \\
+Nix version (validation source preparation) & 2.28.3 \\
+Concurrent Nix build jobs & 1 \\
+Nix cores per build job & 2 \\
+Nix sandbox & On (fallback off) \\
+Nix store & Shared; no per-task reset \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{table}
 
 \noindent\textbf{Selected task IDs, in execution order.} 280, 243, 288, 173, 199, 76, 166, 176, 249, 158, 81, 95, 41, 17, 274, 169, 188, 281, 184, 285, 222, 84, 212, 1, 284, 213, 275, 67, 44, 151, 71, 83, 208, 127, 230, 295, 112, 31, 155, 66, 65, 201, 272, 153, 104, 248, 289, 20, 267, 63.
