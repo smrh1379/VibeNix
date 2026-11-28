@@ -1,0 +1,25 @@
+# Local credentials and machine configuration
+.env
+.env.*
+!.env.example
+.claude/
+*.pem
+*.key
+
+# Runtime outputs and private evidence (not required by the offline analysis)
+/work/
+/runs/
+/validation_outputs/
+/validation-sources/
+/diagnostics/
+/recovery-diagnostics/
+/archives/
+*.ccl
+*.log
+
+# Local build and editor files
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+~$*.docx

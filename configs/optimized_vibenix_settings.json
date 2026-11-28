@@ -1,0 +1,38 @@
+{
+  "tools": {
+    "search_nixpkgs_for_package_semantic": false,
+    "search_nixpkgs_for_package_literal": true,
+    "search_nix_functions": true,
+    "search_nixpkgs_for_file": true,
+    "search_nixpkgs_manual_documentation": false,
+    "error_pagination": true,
+    "str_replace": true,
+    "insert_line_after": true,
+    "view": true,
+    "run_in_vm": true,
+    "set_vm_systemPackages": true,
+    "upgrade_nixpkgs": false,
+    "get_builder_functions": false,
+    "find_similar_builder_patterns": false,
+    "project_list_directory_contents": true,
+    "project_read_file_content": true,
+    "project_search_inside_files": true,
+    "nixpkgs_list_directory_contents": true,
+    "nixpkgs_read_file_content": true,
+    "nixpkgs_search_inside_files": true
+  },
+  "templates": {
+    "package": true, "regular-npm": true, "node-with-pnmp": false,
+    "python": true, "python-uv": false, "go": true, "rust": true,
+    "dart": false, "flutter": false, "zig": false
+  },
+  "behaviour": {
+    "strict_lock_env": false,
+    "analyze_project": true,
+    "pick_template": true,
+    "progress_evaluation": false,
+    "compare_template_builders": false,
+    "refinement": {"enabled": false, "chat_history": true},
+    "edit_tools": false
+  }
+}

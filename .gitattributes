@@ -1,0 +1,12 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.docx binary
+*.pdf binary
+# Saved recipe bytes are verified against recipes/index.csv.
+/recipes/**/package.nix -text
+# Byte-sensitive inputs verified by the study helpers
+/patches/*.patch -text
+/protocol/selected_tasks.csv -text
+/protocol/sample_metadata.json -text
+/configs/*.json -text

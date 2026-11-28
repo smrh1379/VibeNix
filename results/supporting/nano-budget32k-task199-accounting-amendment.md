@@ -1,0 +1,13 @@
+# Task199 terminal accounting amendment — 2026-11-27
+
+The separate `gpt5nano-budget32k-v1` queue stopped at17:51UTC after task199 `uhhyou-plugins` reached the unchanged session deadline. Its original receipt records timed_out, exit124,3600.572 runner seconds, null parsed usage, complete cleanup and no unresolved groups. No task199 retry or larger cap was performed.
+
+Concurrent CCL writers interleaved an unindented message-level input field and a tool header into the terminal section, leaving total_output_tokens and total_cache_read_tokens unindented. The original log nevertheless contains one terminal session_end and explicit terminal totals: **2,062,086 input /308,008 output /643,328 cache-read tokens**. Session elapsed is00:56:48.283, distinct from runner elapsed.
+
+A new additive `nano_budget_accounting.py` recognizes only this exact immutable task199 trial SHA256 `9fc7ae1fdab0fd7320234b57f92756ea581eced4cc8c87296b13d3a06d1c98c1`, CCL SHA256 `daafc8547c1ab57aa6687225276c90ce8034cd81cc6ab7cd3cd52bc28922f6cb`, exact terminal tail, timeout identity and confirmed cleanup. An accounting annotation binds those hashes and totals. Generic malformed logs remain blocked. Original receipt/log and all original50 helpers/evidence remain unchanged. Effective reads recover usage but keep timed_out; independent validation binds raw trial and annotation hashes separately.
+
+Before-amendment new-cohort plan/helper copies and amendment hashes are retained under `runs/gpt5nano-budget32k-v1/task199-accounting-amendment/`. Two new accounting tests plus13validator,12protocol and12runner/safety tests passed remotely; local corresponding tests passed with Linux lock test skipped on Windows. An initial validator-test fixture lacked the newly frozen helper; it was added to the synthetic fixture and all tests passed before amendment/launch.
+
+Idle safe services/no builders/no heartbeat were verified before restoring one new owned mirror. Native preflight then resumed the queue at approximately18:05UTC, skipping both consumed timeout opportunities and starting the next selected task. No prompts, model settings, response cap32768, build/session/runner/validator limits or whole-task retry rules changed. The old mirror completed normally; it was not duplicated.
+
+At amendment: **2/9 terminal,0saves,2timeouts**, both with known usage and cleanup. Known totals **3,990,047 input /691,007 output /1,234,944 cache-read**, summed runner7201.279seconds. These observations do not establish success or unconditional inability under another condition. Billing remains unknown. Automatic selected-task pinned validation remains pending.

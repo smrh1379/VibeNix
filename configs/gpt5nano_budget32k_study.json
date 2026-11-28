@@ -1,0 +1,31 @@
+{
+  "study_label": "gpt5nano-budget32k-v1",
+  "model_id": "openai/gpt-5-nano",
+  "api_base": "http://127.0.0.1:20129/v1",
+  "api_mode": "chat",
+  "agent_commit": "9f5bac88d5e80166cbcfb9b0f24555110e845624",
+  "artifact_commit": "9caa6dec2d87c326ae3ec87e15b613edc3a4b353",
+  "task_sample_sha256": "6e61160bc77c064844bdb891e219226c231ad1010a0ee92e76ed73be42690894",
+  "settings_sha256": "c3992445b7a707a86c5c12b4f72789762ec32acf92748484c9736665bb06e0a6",
+  "environment_patch_sha256": "df7aa580b4f3b14a65c2d2f71cbd75b86925c769778ecbdc0fbc5e55d7a0d885",
+  "original_manifests": {
+    "original-evidence-manifest.json": {"count": 858, "sha256": "06bd512f6aa928c6a12ad629c0e2e1b3bc1630bb60d53fa3e761aa5e7668a925"},
+    "remote-original-evidence-manifest.json": {"count": 1352, "sha256": "0d9cf5751d21699b9b6d5b7ccc2307db66c8129b5f8092f29a94dd8f5c180dc8"}
+  },
+  "limits": {"nix_build_seconds": 420, "build_wall_seconds": 900, "eval_wall_seconds": 60, "log_wall_seconds": 30, "session_seconds": 3600, "outer_seconds": 3900, "cleanup_seconds": 600, "max_tokens": 32768, "parallel_tool_calls": false},
+  "validation_limits": {"eval_seconds": 60, "build_seconds": 360, "additional_seconds": 120, "outer_seconds": 900},
+  "task_ids": ["243", "199", "166", "81", "17", "274", "169", "281", "83"],
+  "cache_condition": "warm-shared-store-no-new-cleanup",
+  "harness_condition": "patched recovery harness; differs from original Sol harness",
+  "billing_status": "unknown_not_free",
+  "reasoning_effort": "unconfigured_provider_default",
+  "prior_recipes_or_reference_hints": false,
+  "retry_policy": "One opportunity per task; infrastructure or unknown usage stops; no model retry or replacement.",
+  "resource_limits": "Inherited dedicated Nix build UIDs 62000-62009/GID62000 and sandbox; runner cgroup limits do not imply daemon-builder limits.",
+  "baseline_study": "gpt5nano-all50-v1",
+  "baseline_plan_sha256": "aa84838251a964e0122dfe73c110a16c778d9619d39631bba857589052838bd5",
+  "baseline_validation_plan_sha256": "973805e204a3ea39d7d6176e1c881f0f9262148db5637f6e86f33a116a156475",
+  "baseline_validation_summary_sha256": "76282e41efcc99bca375afaba08a4de49ecbbebf1ed8e0186848e3cf9d3a5698",
+  "baseline_validation": {"243": "no_reference_checks", "199": "no_reference_checks", "166": "no_reference_checks", "81": "no_reference_checks", "17": "no_reference_checks", "274": "eligible", "169": "eligible", "281": "eligible", "83": "eligible"},
+  "experimental_change": "Only max_tokens: 8192 -> 32768; selected nine failed tasks, fresh isolated attempts, existing nano chat compatibility, provider-default reasoning and warm shared Nix store."
+}

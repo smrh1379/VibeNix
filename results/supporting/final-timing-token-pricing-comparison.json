@@ -1,0 +1,103 @@
+{
+  "calculated_utc": "2026-11-25T05:12:34.101853+00:00",
+  "median_sol_session_change_pct": 1.4078821214108972,
+  "models": {
+    "luna": {
+      "all_in_known": {
+        "cost_per_base_pass_known": 0.02724554827586207,
+        "cost_per_saved_known": 0.019271241463414635,
+        "input": 6881419,
+        "output": 203958,
+        "reference_usd": 0.7901209,
+        "runner_seconds": 60178.592000000004,
+        "total": 7085377
+      },
+      "original": {
+        "cache_read": 0,
+        "cost_per_base_pass": 0.018955492000000004,
+        "cost_per_saved": 0.012470718421052634,
+        "input": 4121438,
+        "output": 123487,
+        "reference_usd": 0.47388730000000007,
+        "runner_seconds": 31984.894000000008,
+        "session_missing": [],
+        "session_seconds": 30006.148999999994,
+        "total": 4244925
+      },
+      "recovery_including_pre_replacement_interruptions": {
+        "known_input": 2732319,
+        "known_output": 79674,
+        "reference_usd_known_usage": 0.31306890000000004,
+        "runner_seconds_known": 27421.282
+      }
+    },
+    "sol": {
+      "all_in_known": {
+        "cost_per_base_pass_known": 1.0527703125,
+        "cost_per_saved_known": 0.7323619565217392,
+        "input": 15940485,
+        "output": 180768,
+        "reference_usd": 33.68865,
+        "runner_seconds": 57595.307,
+        "total": 16121253
+      },
+      "original": {
+        "cache_read": 0,
+        "cost_per_base_pass": 0.7398030666666667,
+        "cost_per_saved": 0.5284307619047619,
+        "input": 10501566,
+        "output": 119096,
+        "reference_usd": 22.194092,
+        "runner_seconds": 37321.636999999995,
+        "session_missing": [],
+        "session_seconds": 35347.04500000001,
+        "total": 10620662
+      },
+      "recovery_including_pre_replacement_interruptions": {
+        "known_input": 5102820,
+        "known_output": 54878,
+        "reference_usd_known_usage": 10.75442,
+        "runner_seconds_known": 17762.235
+      }
+    }
+  },
+  "original_shared_saved_count": 37,
+  "paired_original_shared_saved": {
+    "luna": {
+      "input": 1581563,
+      "output": 38583,
+      "reference_usd": 0.17744780000000002,
+      "runner_seconds": 8304.865999999998,
+      "session_faster_count": 19,
+      "session_seconds": 6823.821000000001,
+      "total": 1620146
+    },
+    "sol": {
+      "input": 1167137,
+      "output": 31224,
+      "reference_usd": 2.646514,
+      "runner_seconds": 8340.784000000001,
+      "session_faster_count": 18,
+      "session_seconds": 6840.421999999999,
+      "total": 1198361
+    }
+  },
+  "pricing_row_order": "model,input,cached_input,30m_cache_write,output (as returned; inspect page schema)",
+  "pricing_source": "https://developers.openai.com/api/docs/pricing",
+  "standard_pricing_rows": [
+    [
+      "gpt-6.2-sol",
+      2,
+      0.1,
+      2.5,
+      10
+    ],
+    [
+      "gpt-6-luna",
+      0.1,
+      0.01,
+      0.125,
+      0.5
+    ]
+  ]
+}

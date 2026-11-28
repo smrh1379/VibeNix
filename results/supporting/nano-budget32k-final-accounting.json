@@ -1,0 +1,422 @@
+{
+  "study_label": "gpt5nano-budget32k-v1",
+  "model": "openai/gpt-5-nano",
+  "task_ids": [
+    "243",
+    "199",
+    "166",
+    "81",
+    "17",
+    "274",
+    "169",
+    "281",
+    "83"
+  ],
+  "original_response_cap": 8192,
+  "followup_response_cap": 32768,
+  "context_window_changed": false,
+  "actual_billing": null,
+  "generation_completed_utc": "2026-11-27T22:53:03.115306+00:00",
+  "validation_completed_utc": "2026-11-27T22:56:23.647678+00:00",
+  "original_selected_attempts": {
+    "tasks": 9,
+    "eligible": 4,
+    "no_reference_checks": 5,
+    "saved_recipes": 0,
+    "base_pass": 0,
+    "additional_pass": 0,
+    "counts": {
+      "response_budget_exhausted": 9
+    },
+    "known_usage_tasks": 9,
+    "tokens": {
+      "total_cache_read_tokens": 1894912,
+      "total_input_tokens": 5670821,
+      "total_output_tokens": 820487
+    },
+    "runner_seconds": 11444.7,
+    "session_seconds": 9811.935
+  },
+  "followup": {
+    "tasks": 9,
+    "eligible": 4,
+    "no_reference_checks": 5,
+    "saved_recipes": 3,
+    "base_pass": 1,
+    "additional_pass": 1,
+    "counts": {
+      "session_timeout": 3,
+      "saved_recipe": 3,
+      "iteration_limit": 3
+    },
+    "known_usage_tasks": 9,
+    "tokens": {
+      "total_cache_read_tokens": 4842752,
+      "total_input_tokens": 15359637,
+      "total_output_tokens": 2674631
+    },
+    "runner_seconds": 24333.231,
+    "session_seconds": 22672.388,
+    "evaluator_seconds": 121.963
+  },
+  "rows": [
+    {
+      "task_id": "243",
+      "package": "elementary-maps",
+      "eligibility": "no_reference_checks",
+      "original": {
+        "outcome": "response_budget_exhausted",
+        "base": "not_applicable",
+        "additional": "not_applicable",
+        "tokens": {
+          "total_cache_read_tokens": 284928,
+          "total_input_tokens": 1021943,
+          "total_output_tokens": 237645
+        },
+        "runner_seconds": 2875.43,
+        "session_seconds": 2569.362
+      },
+      "followup": {
+        "outcome": "session_timeout",
+        "base": "not_applicable",
+        "additional": "not_applicable",
+        "tokens": {
+          "total_cache_read_tokens": 591616,
+          "total_input_tokens": 1927961,
+          "total_output_tokens": 382999
+        },
+        "runner_seconds": 3600.707,
+        "session_seconds": 3415.068,
+        "evaluator_seconds": 1.474,
+        "cleanup_confirmed": true
+      },
+      "evidence": {
+        "trial_sha256": "3fee360241454700d3e2f6c40e8277171359222e44b5637a24f2b7dd09f8f46e",
+        "cleanup_sha256": "01aa789ffe3ce4113109c8cc754e7a5064cc51110ebe50bc32ce259b9240bf4d",
+        "ccl_sha256": "c06ada412f5ed5659d0e391fff5bf0a57b603c5484a14ca47545e35e076e896c",
+        "validation_sha256": "2bb18ebc4eb01afba4adc796c7318134905ba763edca4fb46ca3f7b1bf6f78ad",
+        "annotation_sha256": null
+      }
+    },
+    {
+      "task_id": "199",
+      "package": "uhhyou-plugins",
+      "eligibility": "no_reference_checks",
+      "original": {
+        "outcome": "response_budget_exhausted",
+        "base": "not_applicable",
+        "additional": "not_applicable",
+        "tokens": {
+          "total_cache_read_tokens": 128256,
+          "total_input_tokens": 435976,
+          "total_output_tokens": 94975
+        },
+        "runner_seconds": 1337.244,
+        "session_seconds": 1162.694
+      },
+      "followup": {
+        "outcome": "session_timeout",
+        "base": "not_applicable",
+        "additional": "not_applicable",
+        "tokens": {
+          "total_input_tokens": 2062086,
+          "total_output_tokens": 308008,
+          "total_cache_read_tokens": 643328
+        },
+        "runner_seconds": 3600.572,
+        "session_seconds": 3408.283,
+        "evaluator_seconds": 1.277,
+        "cleanup_confirmed": true
+      },
+      "evidence": {
+        "trial_sha256": "9fc7ae1fdab0fd7320234b57f92756ea581eced4cc8c87296b13d3a06d1c98c1",
+        "cleanup_sha256": "01aa789ffe3ce4113109c8cc754e7a5064cc51110ebe50bc32ce259b9240bf4d",
+        "ccl_sha256": "daafc8547c1ab57aa6687225276c90ce8034cd81cc6ab7cd3cd52bc28922f6cb",
+        "validation_sha256": "5d15776d540d133f713fc61186b7f16daffaea9da17d76591f1c4d40e61c5781",
+        "annotation_sha256": "409b5afb78c0f5ebf307a43501678a1e400ca52a223031802f70103dcebf513d"
+      }
+    },
+    {
+      "task_id": "166",
+      "package": "eaf-browser",
+      "eligibility": "no_reference_checks",
+      "original": {
+        "outcome": "response_budget_exhausted",
+        "base": "not_applicable",
+        "additional": "not_applicable",
+        "tokens": {
+          "total_cache_read_tokens": 246272,
+          "total_input_tokens": 563233,
+          "total_output_tokens": 14485
+        },
+        "runner_seconds": 785.83,
+        "session_seconds": 621.393
+      },
+      "followup": {
+        "outcome": "saved_recipe",
+        "base": "not_applicable",
+        "additional": "not_applicable",
+        "tokens": {
+          "total_cache_read_tokens": 139648,
+          "total_input_tokens": 514172,
+          "total_output_tokens": 89025
+        },
+        "runner_seconds": 842.718,
+        "session_seconds": 657.427,
+        "evaluator_seconds": 1.677,
+        "cleanup_confirmed": true
+      },
+      "evidence": {
+        "trial_sha256": "263467f28de53ef119cd1bd077ba81ae9c288a8a93ee0e9e91e10f841cfb1787",
+        "cleanup_sha256": "01aa789ffe3ce4113109c8cc754e7a5064cc51110ebe50bc32ce259b9240bf4d",
+        "ccl_sha256": "b76996c826cfa5f0e8e8117958f66198e4b4e64ce87d6ceb9a823d039a238f92",
+        "validation_sha256": "81a39401d4537c0cc0c2c3e0d5e87608628a19644a1afb7adc1aa7c85dec82c3",
+        "annotation_sha256": null
+      }
+    },
+    {
+      "task_id": "81",
+      "package": "ycm-cmake-modules",
+      "eligibility": "no_reference_checks",
+      "original": {
+        "outcome": "response_budget_exhausted",
+        "base": "not_applicable",
+        "additional": "not_applicable",
+        "tokens": {
+          "total_cache_read_tokens": 53120,
+          "total_input_tokens": 214542,
+          "total_output_tokens": 65706
+        },
+        "runner_seconds": 903.205,
+        "session_seconds": 733.981
+      },
+      "followup": {
+        "outcome": "saved_recipe",
+        "base": "not_applicable",
+        "additional": "not_applicable",
+        "tokens": {
+          "total_cache_read_tokens": 88320,
+          "total_input_tokens": 284019,
+          "total_output_tokens": 48484
+        },
+        "runner_seconds": 576.81,
+        "session_seconds": 406.323,
+        "evaluator_seconds": 1.275,
+        "cleanup_confirmed": true
+      },
+      "evidence": {
+        "trial_sha256": "d23f75bbad69b876a8a10bccb05409f1b4901f04328a4b84c0726e0536783636",
+        "cleanup_sha256": "01aa789ffe3ce4113109c8cc754e7a5064cc51110ebe50bc32ce259b9240bf4d",
+        "ccl_sha256": "41c187c4873d256d76467271a9d9499a565fda9df17cd1e41d6b9023c2a72817",
+        "validation_sha256": "5a1035ea3f5f305fd23569001886680637e418353e595530278b89f730693d1e",
+        "annotation_sha256": null
+      }
+    },
+    {
+      "task_id": "17",
+      "package": "xfce4-alsa-plugin",
+      "eligibility": "no_reference_checks",
+      "original": {
+        "outcome": "response_budget_exhausted",
+        "base": "not_applicable",
+        "additional": "not_applicable",
+        "tokens": {
+          "total_cache_read_tokens": 419200,
+          "total_input_tokens": 1290501,
+          "total_output_tokens": 229552
+        },
+        "runner_seconds": 2186.938,
+        "session_seconds": 2020.766
+      },
+      "followup": {
+        "outcome": "session_timeout",
+        "base": "not_applicable",
+        "additional": "not_applicable",
+        "tokens": {
+          "total_cache_read_tokens": 323968,
+          "total_input_tokens": 1137742,
+          "total_output_tokens": 419973
+        },
+        "runner_seconds": 3600.594,
+        "session_seconds": 3416.444,
+        "evaluator_seconds": 1.497,
+        "cleanup_confirmed": true
+      },
+      "evidence": {
+        "trial_sha256": "f1c4ab591f43a3270dc5669f3be6c4890047d8be5241f0e59b7eda51d4f2c115",
+        "cleanup_sha256": "01aa789ffe3ce4113109c8cc754e7a5064cc51110ebe50bc32ce259b9240bf4d",
+        "ccl_sha256": "b13f23ee163ee812da0c0250cf2b7f32886ab921e3f514bf04dc8552aecfcb8b",
+        "validation_sha256": "ad1e0c7d23d3d3c0cd6f6daed2adbfda38612ded3eb3ee48cec0e94ad794edbe",
+        "annotation_sha256": null
+      }
+    },
+    {
+      "task_id": "274",
+      "package": "raspyrfm-client",
+      "eligibility": "eligible",
+      "original": {
+        "outcome": "response_budget_exhausted",
+        "base": "fail",
+        "additional": "fail",
+        "tokens": {
+          "total_cache_read_tokens": 124416,
+          "total_input_tokens": 343959,
+          "total_output_tokens": 7473
+        },
+        "runner_seconds": 879.56,
+        "session_seconds": 714.645
+      },
+      "followup": {
+        "outcome": "iteration_limit",
+        "base": "fail",
+        "additional": "fail",
+        "tokens": {
+          "total_cache_read_tokens": 590464,
+          "total_input_tokens": 1964053,
+          "total_output_tokens": 398724
+        },
+        "runner_seconds": 2905.017,
+        "session_seconds": 2714.465,
+        "evaluator_seconds": 2.328,
+        "cleanup_confirmed": true
+      },
+      "evidence": {
+        "trial_sha256": "44aecbc73ac2859066f0ca653fab13c3c82f8893df4e4a315722b2280cbaf273",
+        "cleanup_sha256": "01aa789ffe3ce4113109c8cc754e7a5064cc51110ebe50bc32ce259b9240bf4d",
+        "ccl_sha256": "7c5e58a75ca2af963f2ead073c362ed5dcbd1825ed64f9f9449713c9504e0e50",
+        "validation_sha256": "ca1920e09197252c4cfcbae382dcbe7b07402d2bc72ccf7a15938073c366a4d0",
+        "annotation_sha256": null
+      }
+    },
+    {
+      "task_id": "169",
+      "package": "reflink-copy",
+      "eligibility": "eligible",
+      "original": {
+        "outcome": "response_budget_exhausted",
+        "base": "fail",
+        "additional": "fail",
+        "tokens": {
+          "total_cache_read_tokens": 157568,
+          "total_input_tokens": 429454,
+          "total_output_tokens": 41755
+        },
+        "runner_seconds": 612.586,
+        "session_seconds": 452.779
+      },
+      "followup": {
+        "outcome": "iteration_limit",
+        "base": "fail",
+        "additional": "fail",
+        "tokens": {
+          "total_cache_read_tokens": 580608,
+          "total_input_tokens": 2051200,
+          "total_output_tokens": 286785
+        },
+        "runner_seconds": 3311.552,
+        "session_seconds": 3130.067,
+        "evaluator_seconds": 1.624,
+        "cleanup_confirmed": true
+      },
+      "evidence": {
+        "trial_sha256": "39095496f0138cf16d10d9cffd1abcd751a1b1b498a285b617b398eabb6df633",
+        "cleanup_sha256": "01aa789ffe3ce4113109c8cc754e7a5064cc51110ebe50bc32ce259b9240bf4d",
+        "ccl_sha256": "27fa2a75631b6492a291dcce2ae2b302e6c4cc74dc904bb387b9c8f6e9a72875",
+        "validation_sha256": "ea294757744ea74a7523b701663c4c3befcc265441baebf702b0f0cc34ed2c5d",
+        "annotation_sha256": null
+      }
+    },
+    {
+      "task_id": "281",
+      "package": "svg-term",
+      "eligibility": "eligible",
+      "original": {
+        "outcome": "response_budget_exhausted",
+        "base": "fail",
+        "additional": "fail",
+        "tokens": {
+          "total_cache_read_tokens": 403328,
+          "total_input_tokens": 1081339,
+          "total_output_tokens": 105153
+        },
+        "runner_seconds": 1274.14,
+        "session_seconds": 1110.066
+      },
+      "followup": {
+        "outcome": "iteration_limit",
+        "base": "fail",
+        "additional": "fail",
+        "tokens": {
+          "total_cache_read_tokens": 1356160,
+          "total_input_tokens": 3787183,
+          "total_output_tokens": 439699
+        },
+        "runner_seconds": 3264.08,
+        "session_seconds": 3078.215,
+        "evaluator_seconds": 1.406,
+        "cleanup_confirmed": true
+      },
+      "evidence": {
+        "trial_sha256": "9d596cd1ae75cf462a21abe96f00059eaf8a5d2e46e203540ba8de7ebd3742a3",
+        "cleanup_sha256": "01aa789ffe3ce4113109c8cc754e7a5064cc51110ebe50bc32ce259b9240bf4d",
+        "ccl_sha256": "f86815804b3ec010d06b4ed1d04430cfee03ad7f9290c88674b2deebaa1198eb",
+        "validation_sha256": "016d04cc6223d838621a3f59c5228903fc6df2bebf405d059a1748a8b2b20a78",
+        "annotation_sha256": null
+      }
+    },
+    {
+      "task_id": "83",
+      "package": "kserve-storage",
+      "eligibility": "eligible",
+      "original": {
+        "outcome": "response_budget_exhausted",
+        "base": "fail",
+        "additional": "fail",
+        "tokens": {
+          "total_cache_read_tokens": 77824,
+          "total_input_tokens": 289874,
+          "total_output_tokens": 23743
+        },
+        "runner_seconds": 589.767,
+        "session_seconds": 426.249
+      },
+      "followup": {
+        "outcome": "saved_recipe",
+        "base": "pass",
+        "additional": "pass",
+        "tokens": {
+          "total_cache_read_tokens": 528640,
+          "total_input_tokens": 1631221,
+          "total_output_tokens": 300934
+        },
+        "runner_seconds": 2631.181,
+        "session_seconds": 2446.096,
+        "evaluator_seconds": 109.405,
+        "cleanup_confirmed": true
+      },
+      "evidence": {
+        "trial_sha256": "8a313028ef599b9397b0e8d4cd5768e164a5afa7a99fac66162528324ebb1c9d",
+        "cleanup_sha256": "01aa789ffe3ce4113109c8cc754e7a5064cc51110ebe50bc32ce259b9240bf4d",
+        "ccl_sha256": "0f01579c3a5bf6524054621a8d605b42fb3487e3a6eb90f4ec8266add58581c6",
+        "validation_sha256": "0974903a00f433eb9d569198fe985c5658ec6b1f910456c9b48ca5519303de7c",
+        "annotation_sha256": null
+      }
+    }
+  ],
+  "evaluation_errors": 0,
+  "eligibility_mismatches": 0,
+  "validator_commit": "9caa6dec2d87c326ae3ec87e15b613edc3a4b353",
+  "validator_sha256": "4d25cad13ea32b63fc5a220a50a26eb248718eef7a43cc937c2c0f483b5bb059",
+  "protected_original_files": 442,
+  "local_legacy_files": 858,
+  "final_mirrored_safety": {
+    "checked_utc": "2026-11-27T22:57:00.480542+00:00",
+    "service": {
+      "ActiveState": "inactive",
+      "Result": "success",
+      "SubState": "dead"
+    },
+    "issues": [],
+    "live_build_processes": []
+  }
+}
