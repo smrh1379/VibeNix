@@ -1,0 +1,1070 @@
+{
+  "dated_sol_luna_reference_scenarios": {
+    "calculated_utc": "2026-11-25T05:12:34.101853+00:00",
+    "median_sol_session_change_pct": 1.4078821214108972,
+    "models": {
+      "luna": {
+        "all_in_known": {
+          "cost_per_base_pass_known": 0.02724554827586207,
+          "cost_per_saved_known": 0.019271241463414635,
+          "input": 6881419,
+          "output": 203958,
+          "reference_usd": 0.7901209,
+          "runner_seconds": 60178.592000000004,
+          "total": 7085377
+        },
+        "original": {
+          "cache_read": 0,
+          "cost_per_base_pass": 0.018955492000000004,
+          "cost_per_saved": 0.012470718421052634,
+          "input": 4121438,
+          "output": 123487,
+          "reference_usd": 0.47388730000000007,
+          "runner_seconds": 31984.894000000008,
+          "session_missing": [],
+          "session_seconds": 30006.148999999994,
+          "total": 4244925
+        },
+        "recovery_including_pre_replacement_interruptions": {
+          "known_input": 2732319,
+          "known_output": 79674,
+          "reference_usd_known_usage": 0.31306890000000004,
+          "runner_seconds_known": 27421.282
+        }
+      },
+      "sol": {
+        "all_in_known": {
+          "cost_per_base_pass_known": 1.0527703125,
+          "cost_per_saved_known": 0.7323619565217392,
+          "input": 15940485,
+          "output": 180768,
+          "reference_usd": 33.68865,
+          "runner_seconds": 57595.307,
+          "total": 16121253
+        },
+        "original": {
+          "cache_read": 0,
+          "cost_per_base_pass": 0.7398030666666667,
+          "cost_per_saved": 0.5284307619047619,
+          "input": 10501566,
+          "output": 119096,
+          "reference_usd": 22.194092,
+          "runner_seconds": 37321.636999999995,
+          "session_missing": [],
+          "session_seconds": 35347.04500000001,
+          "total": 10620662
+        },
+        "recovery_including_pre_replacement_interruptions": {
+          "known_input": 5102820,
+          "known_output": 54878,
+          "reference_usd_known_usage": 10.75442,
+          "runner_seconds_known": 17762.235
+        }
+      }
+    },
+    "original_shared_saved_count": 37,
+    "paired_original_shared_saved": {
+      "luna": {
+        "input": 1581563,
+        "output": 38583,
+        "reference_usd": 0.17744780000000002,
+        "runner_seconds": 8304.865999999998,
+        "session_faster_count": 19,
+        "session_seconds": 6823.821000000001,
+        "total": 1620146
+      },
+      "sol": {
+        "input": 1167137,
+        "output": 31224,
+        "reference_usd": 2.646514,
+        "runner_seconds": 8340.784000000001,
+        "session_faster_count": 18,
+        "session_seconds": 6840.421999999999,
+        "total": 1198361
+      }
+    },
+    "pricing_row_order": "model,input,cached_input,30m_cache_write,output (as returned; inspect page schema)",
+    "pricing_source": "https://developers.openai.com/api/docs/pricing",
+    "standard_pricing_rows": [
+      [
+        "gpt-6.2-sol",
+        2,
+        0.1,
+        2.5,
+        10
+      ],
+      [
+        "gpt-6-luna",
+        0.1,
+        0.01,
+        0.125,
+        0.5
+      ]
+    ]
+  },
+  "historical_matched50_archived_generation_only": [
+    {
+      "archived_build_success_percent": "94.0",
+      "archived_elapsed_seconds": "16888.475",
+      "archived_logged_cost_usd": "1.483901",
+      "archived_saved_package_successes": "47",
+      "fresh_results_available": "False",
+      "model": "GPT-5-mini",
+      "tasks": "50"
+    },
+    {
+      "archived_build_success_percent": "68.0",
+      "archived_elapsed_seconds": "26677.791",
+      "archived_logged_cost_usd": "1.173759",
+      "archived_saved_package_successes": "34",
+      "fresh_results_available": "False",
+      "model": "GPT-5-nano",
+      "tasks": "50"
+    },
+    {
+      "archived_build_success_percent": "86.0",
+      "archived_elapsed_seconds": "17014.554",
+      "archived_logged_cost_usd": "1.298659",
+      "archived_saved_package_successes": "43",
+      "fresh_results_available": "False",
+      "model": "GPT-OSS-120B",
+      "tasks": "50"
+    },
+    {
+      "archived_build_success_percent": "92.0",
+      "archived_elapsed_seconds": "23077.954",
+      "archived_logged_cost_usd": "8.565829",
+      "archived_saved_package_successes": "46",
+      "fresh_results_available": "False",
+      "model": "Claude Haiku 4.5",
+      "tasks": "50"
+    }
+  ],
+  "luna_interruption_accounting_correction": {
+    "dated_reference_usd_subtotal": 0.8415413,
+    "expanded_known_input_subtotal": 7308958,
+    "expanded_known_output_subtotal": 221291,
+    "extra_archived_logs": 6,
+    "extra_recorded_input": 427539,
+    "extra_recorded_output": 17333,
+    "runner_time_correction": null,
+    "scope": "Recorded additional partial CCL usage omitted by earlier category-limited subtotal; not exhaustive billing",
+    "zero_logged_usage_is_not_proof_of_free_interruption": true
+  },
+  "nano_accounting": {
+    "actual_billing": "UNKNOWN",
+    "agent_commit": "9f5bac88d5e80166cbcfb9b0f24555110e845624",
+    "all_attempt_usage": "UNKNOWN: two prior task280 interruptions lack terminal usage",
+    "all_recorded_runner_seconds_including_prior_interruptions": 68188.697,
+    "artifact_commit": "9caa6dec2d87c326ae3ec87e15b613edc3a4b353",
+    "cohort_runner_seconds": 67001.917,
+    "cohort_session_seconds": 58012.744,
+    "cohort_terminal_usage": {
+      "total_cache_read_tokens": 12697984,
+      "total_input_tokens": 37749828,
+      "total_output_tokens": 4085351
+    },
+    "final_evidence_verification_sha256": "3eef06dc3bd217ab133ceb2a720d12002a592e63fdc826bcee43731cd0f819c8",
+    "generation": {
+      "generation_failed": 10,
+      "planned": 50,
+      "response_budget_exception_task_ids": [
+        "243",
+        "199",
+        "166",
+        "81",
+        "17",
+        "274",
+        "169",
+        "281",
+        "83"
+      ],
+      "saved": 34,
+      "saved_percent": 68.0,
+      "saved_wilson95_percent": [
+        54.19,
+        79.242
+      ],
+      "timed_out": 6
+    },
+    "known_usage_tasks": 50,
+    "model_id": "openai/gpt-5-nano",
+    "outcomes": [
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "togrill-bluetooth",
+        "task_id": "280"
+      },
+      {
+        "additional_status": "not_applicable",
+        "base_status": "not_applicable",
+        "eligibility": "no_reference_checks",
+        "generation_status": "generation_failed",
+        "package_name": "elementary-maps",
+        "task_id": "243"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "netpeek",
+        "task_id": "288"
+      },
+      {
+        "additional_status": "fail",
+        "base_status": "fail",
+        "eligibility": "eligible",
+        "generation_status": "timed_out",
+        "package_name": "framework-tool-tui",
+        "task_id": "173"
+      },
+      {
+        "additional_status": "not_applicable",
+        "base_status": "not_applicable",
+        "eligibility": "no_reference_checks",
+        "generation_status": "generation_failed",
+        "package_name": "uhhyou-plugins",
+        "task_id": "199"
+      },
+      {
+        "additional_status": "not_applicable",
+        "base_status": "not_applicable",
+        "eligibility": "no_reference_checks",
+        "generation_status": "saved_package",
+        "package_name": "odhcp6c",
+        "task_id": "76"
+      },
+      {
+        "additional_status": "not_applicable",
+        "base_status": "not_applicable",
+        "eligibility": "no_reference_checks",
+        "generation_status": "generation_failed",
+        "package_name": "eaf-browser",
+        "task_id": "166"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "python-ripple-api",
+        "task_id": "176"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "prometheus-storagebox-exporter",
+        "task_id": "249"
+      },
+      {
+        "additional_status": "fail",
+        "base_status": "fail",
+        "eligibility": "eligible",
+        "generation_status": "timed_out",
+        "package_name": "cargo-plumbing",
+        "task_id": "158"
+      },
+      {
+        "additional_status": "not_applicable",
+        "base_status": "not_applicable",
+        "eligibility": "no_reference_checks",
+        "generation_status": "generation_failed",
+        "package_name": "ycm-cmake-modules",
+        "task_id": "81"
+      },
+      {
+        "additional_status": "not_applicable",
+        "base_status": "not_applicable",
+        "eligibility": "no_reference_checks",
+        "generation_status": "saved_package",
+        "package_name": "typr",
+        "task_id": "95"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "developer-disk-image",
+        "task_id": "41"
+      },
+      {
+        "additional_status": "not_applicable",
+        "base_status": "not_applicable",
+        "eligibility": "no_reference_checks",
+        "generation_status": "generation_failed",
+        "package_name": "xfce4-alsa-plugin",
+        "task_id": "17"
+      },
+      {
+        "additional_status": "fail",
+        "base_status": "fail",
+        "eligibility": "eligible",
+        "generation_status": "generation_failed",
+        "package_name": "raspyrfm-client",
+        "task_id": "274"
+      },
+      {
+        "additional_status": "fail",
+        "base_status": "fail",
+        "eligibility": "eligible",
+        "generation_status": "generation_failed",
+        "package_name": "reflink-copy",
+        "task_id": "169"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "sigstore-models",
+        "task_id": "188"
+      },
+      {
+        "additional_status": "fail",
+        "base_status": "fail",
+        "eligibility": "eligible",
+        "generation_status": "generation_failed",
+        "package_name": "svg-term",
+        "task_id": "281"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "django-treenode",
+        "task_id": "184"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "libopaque",
+        "task_id": "285"
+      },
+      {
+        "additional_status": "not_applicable",
+        "base_status": "not_applicable",
+        "eligibility": "no_reference_checks",
+        "generation_status": "saved_package",
+        "package_name": "serve",
+        "task_id": "222"
+      },
+      {
+        "additional_status": "fail",
+        "base_status": "fail",
+        "eligibility": "eligible",
+        "generation_status": "timed_out",
+        "package_name": "librespot-ma",
+        "task_id": "84"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "lzfse",
+        "task_id": "212"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "dedupe-pylbfgs",
+        "task_id": "1"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "timelength",
+        "task_id": "284"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "gow",
+        "task_id": "213"
+      },
+      {
+        "additional_status": "fail",
+        "base_status": "fail",
+        "eligibility": "eligible",
+        "generation_status": "generation_failed",
+        "package_name": "audiomatch",
+        "task_id": "275"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "pytest-gitconfig",
+        "task_id": "67"
+      },
+      {
+        "additional_status": "not_applicable",
+        "base_status": "not_applicable",
+        "eligibility": "no_reference_checks",
+        "generation_status": "saved_package",
+        "package_name": "vacuum-tube",
+        "task_id": "44"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "session-info2",
+        "task_id": "151"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "kide",
+        "task_id": "71"
+      },
+      {
+        "additional_status": "fail",
+        "base_status": "fail",
+        "eligibility": "eligible",
+        "generation_status": "generation_failed",
+        "package_name": "kserve-storage",
+        "task_id": "83"
+      },
+      {
+        "additional_status": "not_applicable",
+        "base_status": "not_applicable",
+        "eligibility": "no_reference_checks",
+        "generation_status": "saved_package",
+        "package_name": "ia-writer-mono",
+        "task_id": "208"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "dependency-groups",
+        "task_id": "127"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "meteo-lt-pkg",
+        "task_id": "230"
+      },
+      {
+        "additional_status": "not_applicable",
+        "base_status": "not_applicable",
+        "eligibility": "no_reference_checks",
+        "generation_status": "saved_package",
+        "package_name": "vaporizer2",
+        "task_id": "295"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "hyper-connections",
+        "task_id": "112"
+      },
+      {
+        "additional_status": "fail",
+        "base_status": "fail",
+        "eligibility": "eligible",
+        "generation_status": "timed_out",
+        "package_name": "ssh-vault",
+        "task_id": "31"
+      },
+      {
+        "additional_status": "fail",
+        "base_status": "fail",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "price-parser",
+        "task_id": "155"
+      },
+      {
+        "additional_status": "not_applicable",
+        "base_status": "not_applicable",
+        "eligibility": "no_reference_checks",
+        "generation_status": "saved_package",
+        "package_name": "equihash",
+        "task_id": "66"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "gh-webhook",
+        "task_id": "65"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "progettihwsw",
+        "task_id": "201"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "python-pooldose",
+        "task_id": "272"
+      },
+      {
+        "additional_status": "fail",
+        "base_status": "fail",
+        "eligibility": "eligible",
+        "generation_status": "timed_out",
+        "package_name": "zuban",
+        "task_id": "153"
+      },
+      {
+        "additional_status": "fail",
+        "base_status": "fail",
+        "eligibility": "eligible",
+        "generation_status": "timed_out",
+        "package_name": "openai-harmony",
+        "task_id": "104"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "kaiterra-async-client",
+        "task_id": "248"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "fastd-exporter",
+        "task_id": "289"
+      },
+      {
+        "additional_status": "not_applicable",
+        "base_status": "not_applicable",
+        "eligibility": "no_reference_checks",
+        "generation_status": "saved_package",
+        "package_name": "uradvd",
+        "task_id": "20"
+      },
+      {
+        "additional_status": "pass",
+        "base_status": "pass",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "securestring",
+        "task_id": "267"
+      },
+      {
+        "additional_status": "fail",
+        "base_status": "fail",
+        "eligibility": "eligible",
+        "generation_status": "saved_package",
+        "package_name": "synology-srm",
+        "task_id": "63"
+      }
+    ],
+    "per_task_timing": [
+      {
+        "runner_seconds": 1606.601,
+        "session_seconds": 1193.967,
+        "task_id": "280"
+      },
+      {
+        "runner_seconds": 2875.43,
+        "session_seconds": 2569.362,
+        "task_id": "243"
+      },
+      {
+        "runner_seconds": 1053.824,
+        "session_seconds": 795.475,
+        "task_id": "288"
+      },
+      {
+        "runner_seconds": 3600.859,
+        "session_seconds": 3427.035,
+        "task_id": "173"
+      },
+      {
+        "runner_seconds": 1337.244,
+        "session_seconds": 1162.694,
+        "task_id": "199"
+      },
+      {
+        "runner_seconds": 541.201,
+        "session_seconds": 359.321,
+        "task_id": "76"
+      },
+      {
+        "runner_seconds": 785.83,
+        "session_seconds": 621.393,
+        "task_id": "166"
+      },
+      {
+        "runner_seconds": 440.698,
+        "session_seconds": 272.557,
+        "task_id": "176"
+      },
+      {
+        "runner_seconds": 435.514,
+        "session_seconds": 276.078,
+        "task_id": "249"
+      },
+      {
+        "runner_seconds": 3600.603,
+        "session_seconds": 3428.991,
+        "task_id": "158"
+      },
+      {
+        "runner_seconds": 903.205,
+        "session_seconds": 733.981,
+        "task_id": "81"
+      },
+      {
+        "runner_seconds": 900.766,
+        "session_seconds": 732.198,
+        "task_id": "95"
+      },
+      {
+        "runner_seconds": 948.292,
+        "session_seconds": 786.414,
+        "task_id": "41"
+      },
+      {
+        "runner_seconds": 2186.938,
+        "session_seconds": 2020.766,
+        "task_id": "17"
+      },
+      {
+        "runner_seconds": 879.56,
+        "session_seconds": 714.645,
+        "task_id": "274"
+      },
+      {
+        "runner_seconds": 612.586,
+        "session_seconds": 452.779,
+        "task_id": "169"
+      },
+      {
+        "runner_seconds": 2080.214,
+        "session_seconds": 1918.905,
+        "task_id": "188"
+      },
+      {
+        "runner_seconds": 1274.14,
+        "session_seconds": 1110.066,
+        "task_id": "281"
+      },
+      {
+        "runner_seconds": 856.161,
+        "session_seconds": 687.515,
+        "task_id": "184"
+      },
+      {
+        "runner_seconds": 1060.749,
+        "session_seconds": 897.845,
+        "task_id": "285"
+      },
+      {
+        "runner_seconds": 366.321,
+        "session_seconds": 188.298,
+        "task_id": "222"
+      },
+      {
+        "runner_seconds": 3600.781,
+        "session_seconds": 3442.928,
+        "task_id": "84"
+      },
+      {
+        "runner_seconds": 394.525,
+        "session_seconds": 220.327,
+        "task_id": "212"
+      },
+      {
+        "runner_seconds": 1152.066,
+        "session_seconds": 985.51,
+        "task_id": "1"
+      },
+      {
+        "runner_seconds": 1401.193,
+        "session_seconds": 1234.97,
+        "task_id": "284"
+      },
+      {
+        "runner_seconds": 434.823,
+        "session_seconds": 261.786,
+        "task_id": "213"
+      },
+      {
+        "runner_seconds": 3220.773,
+        "session_seconds": 3055.454,
+        "task_id": "275"
+      },
+      {
+        "runner_seconds": 1534.353,
+        "session_seconds": 1364.236,
+        "task_id": "67"
+      },
+      {
+        "runner_seconds": 2002.464,
+        "session_seconds": 1830.591,
+        "task_id": "44"
+      },
+      {
+        "runner_seconds": 630.352,
+        "session_seconds": 450.368,
+        "task_id": "151"
+      },
+      {
+        "runner_seconds": 1155.821,
+        "session_seconds": 976.874,
+        "task_id": "71"
+      },
+      {
+        "runner_seconds": 589.767,
+        "session_seconds": 426.249,
+        "task_id": "83"
+      },
+      {
+        "runner_seconds": 419.152,
+        "session_seconds": 249.315,
+        "task_id": "208"
+      },
+      {
+        "runner_seconds": 1047.659,
+        "session_seconds": 877.711,
+        "task_id": "127"
+      },
+      {
+        "runner_seconds": 388.551,
+        "session_seconds": 218.246,
+        "task_id": "230"
+      },
+      {
+        "runner_seconds": 859.408,
+        "session_seconds": 696.545,
+        "task_id": "295"
+      },
+      {
+        "runner_seconds": 920.294,
+        "session_seconds": 752.535,
+        "task_id": "112"
+      },
+      {
+        "runner_seconds": 3600.686,
+        "session_seconds": 3430.825,
+        "task_id": "31"
+      },
+      {
+        "runner_seconds": 804.053,
+        "session_seconds": 615.664,
+        "task_id": "155"
+      },
+      {
+        "runner_seconds": 1124.385,
+        "session_seconds": 952.249,
+        "task_id": "66"
+      },
+      {
+        "runner_seconds": 425.925,
+        "session_seconds": 254.493,
+        "task_id": "65"
+      },
+      {
+        "runner_seconds": 374.112,
+        "session_seconds": 207.496,
+        "task_id": "201"
+      },
+      {
+        "runner_seconds": 1409.863,
+        "session_seconds": 1239.423,
+        "task_id": "272"
+      },
+      {
+        "runner_seconds": 3600.582,
+        "session_seconds": 3414.287,
+        "task_id": "153"
+      },
+      {
+        "runner_seconds": 3600.559,
+        "session_seconds": 3418.171,
+        "task_id": "104"
+      },
+      {
+        "runner_seconds": 881.602,
+        "session_seconds": 695.558,
+        "task_id": "248"
+      },
+      {
+        "runner_seconds": 411.436,
+        "session_seconds": 234.292,
+        "task_id": "289"
+      },
+      {
+        "runner_seconds": 369.701,
+        "session_seconds": 202.554,
+        "task_id": "20"
+      },
+      {
+        "runner_seconds": 857.111,
+        "session_seconds": 693.34,
+        "task_id": "267"
+      },
+      {
+        "runner_seconds": 1443.184,
+        "session_seconds": 1260.462,
+        "task_id": "63"
+      }
+    ],
+    "prior_interrupted_attempts": [
+      {
+        "receipt_sha256": "d4b470e8ed6f8fd8fe29f238578bdacc7b5523765d7e870c9297a1c1bfb6cfec",
+        "run_label": "gpt5nano-all50-v1-280",
+        "runner_seconds": 880.723,
+        "status": "infrastructure_error",
+        "terminal_token_usage": null
+      },
+      {
+        "receipt_sha256": "9ad4057505415ca21affff2c7b9cc3a607ef7ceb07a8451c0e72240ecba306b2",
+        "run_label": "gpt5nano-all50-v1-280-replacement-1",
+        "runner_seconds": 306.057,
+        "status": "infrastructure_error",
+        "terminal_token_usage": null
+      }
+    ],
+    "shutdown_verification_sha256": "3799cacc2bdb301d8662fb21ac7b5fe282c76d6efd2b3a3e49f17849dee0c7de",
+    "study_label": "gpt5nano-all50-v1",
+    "validation": {
+      "additional_pass": 24,
+      "base_pass": 24,
+      "complete": true,
+      "eligible": 37,
+      "evaluation_errors": 0,
+      "final_percentages_reportable": true,
+      "no_reference_checks": 13,
+      "planned": 50,
+      "processed": 50,
+      "updated_utc": "2026-11-27T13:28:33.935267+00:00"
+    },
+    "validation_evaluator_seconds": 474.441,
+    "validation_pass_percent_of_eligible": 64.86486486486487,
+    "validation_wilson95_percent": [
+      48.759,
+      78.174
+    ]
+  },
+  "original_or_effective_cohorts": {
+    "Luna": {
+      "additional_pass": 25,
+      "base_pass": 25,
+      "cumulative_original_or_recovery": {
+        "additional_pass": 29,
+        "base_pass": 29,
+        "eligible": 37,
+        "interpretation": "Additional opportunity, not replacement first-attempt rate",
+        "saved": 41,
+        "tasks": 50
+      },
+      "eligible": 37,
+      "evaluation_errors": 0,
+      "generation_wilson95_percent": [
+        62.587,
+        85.703
+      ],
+      "label": "luna-remote-v1",
+      "saved": 38,
+      "separate_recovery": {
+        "additional_pass": 4,
+        "base_pass": 4,
+        "eligible": 12,
+        "evaluation_errors": 0,
+        "label": "luna-remote-recovery-v1",
+        "saved": 6,
+        "tasks": 15
+      },
+      "tasks": 50,
+      "validation_wilson95_percent": [
+        51.464,
+        80.367
+      ]
+    },
+    "Sol": {
+      "additional_pass": 30,
+      "base_pass": 30,
+      "cumulative_original_or_recovery": {
+        "additional_pass": 32,
+        "base_pass": 32,
+        "eligible": 37,
+        "interpretation": "Additional opportunity, not replacement first-attempt rate",
+        "saved": 46,
+        "tasks": 50
+      },
+      "eligible": 37,
+      "evaluation_errors": 0,
+      "generation_wilson95_percent": [
+        71.486,
+        91.663
+      ],
+      "label": "sol62-remote-v1",
+      "saved": 42,
+      "separate_recovery": {
+        "additional_pass": 2,
+        "base_pass": 2,
+        "eligible": 7,
+        "evaluation_errors": 0,
+        "label": "sol62-remote-recovery-v1",
+        "saved": 5,
+        "tasks": 9
+      },
+      "tasks": 50,
+      "validation_wilson95_percent": [
+        65.795,
+        90.52
+      ]
+    },
+    "nano": {
+      "additional_pass": 24,
+      "base_pass": 24,
+      "eligible": 37,
+      "evaluation_errors": 0,
+      "generation_wilson95_percent": [
+        54.19,
+        79.242
+      ],
+      "label": "gpt5nano-all50-v1",
+      "saved": 34,
+      "tasks": 50,
+      "validation_wilson95_percent": [
+        48.759,
+        78.174
+      ]
+    }
+  },
+  "paired_analysis_caution": "Exploratory unadjusted probabilities, not causal model comparisons",
+  "paired_cohort_outcomes": {
+    "Luna versus nano": {
+      "additional": {
+        "a_only": 2,
+        "b_only": 1,
+        "both": 23,
+        "exploratory_exact_two_sided_discordance_p": 1,
+        "n": 37,
+        "neither": 11
+      },
+      "base": {
+        "a_only": 2,
+        "b_only": 1,
+        "both": 23,
+        "exploratory_exact_two_sided_discordance_p": 1,
+        "n": 37,
+        "neither": 11
+      },
+      "generation": {
+        "a_only": 7,
+        "b_only": 3,
+        "both": 31,
+        "exploratory_exact_two_sided_discordance_p": 0.34375,
+        "n": 50,
+        "neither": 9
+      }
+    },
+    "Sol versus Luna": {
+      "additional": {
+        "a_only": 5,
+        "b_only": 0,
+        "both": 25,
+        "exploratory_exact_two_sided_discordance_p": 0.0625,
+        "n": 37,
+        "neither": 7
+      },
+      "base": {
+        "a_only": 5,
+        "b_only": 0,
+        "both": 25,
+        "exploratory_exact_two_sided_discordance_p": 0.0625,
+        "n": 37,
+        "neither": 7
+      },
+      "generation": {
+        "a_only": 5,
+        "b_only": 1,
+        "both": 37,
+        "exploratory_exact_two_sided_discordance_p": 0.21875,
+        "n": 50,
+        "neither": 7
+      }
+    },
+    "Sol versus nano": {
+      "additional": {
+        "a_only": 7,
+        "b_only": 1,
+        "both": 23,
+        "exploratory_exact_two_sided_discordance_p": 0.0703125,
+        "n": 37,
+        "neither": 6
+      },
+      "base": {
+        "a_only": 7,
+        "b_only": 1,
+        "both": 23,
+        "exploratory_exact_two_sided_discordance_p": 0.0703125,
+        "n": 37,
+        "neither": 6
+      },
+      "generation": {
+        "a_only": 10,
+        "b_only": 2,
+        "both": 32,
+        "exploratory_exact_two_sided_discordance_p": 0.03857421875,
+        "n": 50,
+        "neither": 6
+      }
+    }
+  },
+  "scope": "Offline report synthesis; no new benchmark calls or validation",
+  "source_sha256": {
+    "deliverables/final-timing-token-pricing-comparison.json": "b6316e5f71a56b68b96e89e1b078287b75e9a3a4c26faf534f95b5a5e9dc4146",
+    "deliverables/nano-all50-final-accounting.json": "b378b38c37499b890ace8b66ae854c57d79262d2cd05c342df63a37ee69258d7",
+    "historical/selected_sample_historical_baseline.csv": "c2a9f4dd043e90ddd19c75b37f25f47d2c73662e7212078c686b6983ba8f4142",
+    "protocol/sample_metadata.json": "68f85849c09bae1c8361c2414ee9e295f5f2ec1d1fcb86349ad662c1e9b1f94a",
+    "protocol/selected_tasks.csv": "6e61160bc77c064844bdb891e219226c231ad1010a0ee92e76ed73be42690894",
+    "runs/gpt5nano-all50-v1/summary.json": "17a399d513ee4307aea2aab2e4297f3509f654e598e552ef6730062a18b86b0d",
+    "runs/luna-remote-recovery-v1/summary.json": "ea1326adbf98aa1fb9453187af94e51eb4a12f87f039a55e284667b3043b59f1",
+    "runs/luna-remote-v1/interruption-usage-audit.json": "7b55cbf97e55d5b882df23a7f9a3e3d6f61a69453f8e00ecab2f6655486d11da",
+    "runs/luna-remote-v1/summary.json": "c37a86b3675bfe87c76dcf67bf785f75cac6fe0bb88a84a482ac733d8f200fad",
+    "runs/sol62-remote-recovery-v1/summary.json": "0bb9c6cec30b77eaa6e0912757e3a4d2c7f03eb5f433035b1f945b6d43b1cfd8",
+    "runs/sol62-remote-v1/summary.json": "3c896925273b3f59927d46552d61daab0d87520ffe8cc53a49b66849af1d044b",
+    "validation_outputs/gpt5nano-all50-v1/summary.json": "76282e41efcc99bca375afaba08a4de49ecbbebf1ed8e0186848e3cf9d3a5698",
+    "validation_outputs/luna-remote-recovery-v1/summary.json": "a972e5d5981a1129315982088cc9222f7f124d0f64942be49f407f5e819d906e",
+    "validation_outputs/luna-remote-v1/summary.json": "dec18cde4e24524c56d8c228872989c137f77abf88262a30e66ae3272bba0e10",
+    "validation_outputs/sol62-remote-recovery-v1/summary.json": "16f2dbf8f1cce1308bbb80f05978d19d90ab7d67deb798d209595b9b72ac4458",
+    "validation_outputs/sol62-remote-v1/summary.json": "f53a9ab1251483001676a59b7fb935ac1cad5d36df013470bd8c63e86b36f6c3"
+  }
+}

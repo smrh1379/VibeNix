@@ -29,7 +29,7 @@ The manuscript describes the experimental choices in prose. The exact source rev
 | Area | Start here |
 |---|---|
 | Frozen sample and generation settings | [`protocol/`](../protocol/) and [`configs/`](../configs/). Model identifiers describe the recorded requests, not independently verified upstream weights. |
-| Original generation | [`run_sol_study.py`](../scripts/run_sol_study.py), [`run_sol_task.py`](../scripts/run_sol_task.py), and [`run_luna_study.py`](../scripts/run_luna_study.py) |
+| Initial generation | [`run_sol_study.py`](../scripts/run_sol_study.py), [`run_sol_task.py`](../scripts/run_sol_task.py), [`run_luna_study.py`](../scripts/run_luna_study.py), and the Luna task runner [`run_luna_pilot.py`](../scripts/run_luna_pilot.py) |
 | Harness repair and selected recovery | [`patch_recovery_harness.py`](../scripts/patch_recovery_harness.py), [`recovery_process.py`](../scripts/recovery_process.py), [`recovery_protocol.py`](../scripts/recovery_protocol.py), and [`run_recovery_study.py`](../scripts/run_recovery_study.py) |
 | Nano original and budget follow-up | [`run_all50_study.py`](../scripts/run_all50_study.py), [`nano_chat_compat.py`](../scripts/nano_chat_compat.py), [`nano_budget_protocol.py`](../scripts/nano_budget_protocol.py), [`run_nano_budget_study.py`](../scripts/run_nano_budget_study.py), and [`nano_budget_accounting.py`](../scripts/nano_budget_accounting.py) |
 | Independent validation | [`validate_luna_study.py`](../scripts/validate_luna_study.py), [`validate_nano_budget_study.py`](../scripts/validate_nano_budget_study.py), [`prepare_reference_task.py`](../scripts/prepare_reference_task.py), and [`run_pinned_validator_task.py`](../scripts/run_pinned_validator_task.py) |
@@ -54,7 +54,13 @@ python -I tests/test_nano_budget_validation.py
 
 The accounting test against the original local receipt is skipped when the private evidence is absent. The synthetic test still runs. `tests/test_recovery_harness.py` requires the pinned Vibenix checkout for fixture bytes; `tests/smoke_recovery_linux.py` requires Linux. The two Chat compatibility tests need the OpenAI, Pydantic AI, and HTTPX dependencies from the pinned agent environment and use mocked HTTP transport, not a real API. These are optional checks, not prerequisites for recomputing the tables.
 
-## 4. Limits of the public package
+## 4. Saved recipes and patch verification
+
+The [recipe index](../recipes/index.csv) maps each of the 128 saved cohort/task pairs to the recorded `package.nix`. The save criterion was a resolved recipe file, a `save_package` event in the run record, and a zero process exit status. Timeout and infrastructure handling remain separate from that criterion. A recipe export does not imply a validation pass.
+
+[Patch provenance](../patches/README.md) maps each cohort to its tracked diff against the pinned Vibenix source. The complete SHA-256 values are in [the patch manifest](../patches/SHA256SUMS). The separate Python helpers are not embedded in those diffs. The public source-preparation script uses paths relative to the checkout rather than the original host layout.
+
+## 5. Limits of the public package
 
 This package reproduces the reported outcome counts offline and documents the code used to generate and validate them. It is not a drop-in replay of the original host. The original runners expect deployment-specific paths, a compatible model route, Nix sandboxing and build identities, pinned historical Nixpkgs commits, and checks against complete run evidence. Loopback addresses in the recorded configurations were interfaces to a local bridge, not public provider URLs. The sanitized CSV does not replace the original receipts for a live runner. Do not bypass the integrity or safety checks to make an old launcher run on a new host.
 

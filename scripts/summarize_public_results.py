@@ -49,7 +49,8 @@ def summarize(rows):
 
 
 def main():
-    original, cumulative, followup, validated = summarize(read_rows())
+    rows = read_rows()
+    original, cumulative, followup, validated = summarize(rows)
     for heading, groups in [('Original/effective cohorts', original), ('Original or recovery (cumulative)', cumulative)]:
         print(heading)
         print('| Configuration | Saved | Base | Additional |\n|---|---:|---:|---:|')
@@ -58,6 +59,10 @@ def main():
         print()
     print('Separate 32k follow-up:', ', '.join(f'{k}={v}' for k, v in sorted(followup.items())))
     print(f'Validation records available: {validated}/{sum(followup.values())}')
+    eligible = [row for row in rows if row['cohort'] == FOLLOWUP and row['eligibility'] == 'eligible']
+    if validated == sum(followup.values()) and eligible:
+        for label, field in [('Base', 'base_status'), ('Additional', 'additional_status')]:
+            print(f'{label} passes: {sum(row[field] == "pass" for row in eligible)}/{len(eligible)} eligible')
 
 
 if __name__ == '__main__':

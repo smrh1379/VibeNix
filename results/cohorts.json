@@ -74,13 +74,12 @@
     "planned_tasks": 9,
     "generation_counts": {
       "timed_out": 3,
-      "saved_package": 2,
-      "generation_failed": 1,
-      "not_run": 3
+      "saved_package": 3,
+      "generation_failed": 3
     },
-    "generation_summary_utc": "2026-11-27T20:19:04.843169+00:00",
-    "validation_summary_utc": null,
-    "validation_state": "not_yet_available",
+    "generation_summary_utc": "2026-11-27T22:53:03.115306+00:00",
+    "validation_summary_utc": "2026-11-27T22:56:23.647678+00:00",
+    "validation_state": "complete",
     "billing": "unknown",
     "cache_condition": "warm_shared_store"
   }

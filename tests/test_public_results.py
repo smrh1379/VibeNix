@@ -1,5 +1,6 @@
 """Verify that the sanitized export reproduces the manuscript's main counts."""
 import csv
+import hashlib
 import json
 import sys
 import unittest
@@ -59,6 +60,47 @@ class PublicResultsTests(unittest.TestCase):
                 self.assertLessEqual(int(usage[2]), int(usage[0]))
             if row['generation_status'] == 'not_run':
                 self.assertEqual(usage, ['', '', ''])
+
+    def test_completed_response_budget_followup(self):
+        rows = [row for row in self.rows if row['cohort'] == FOLLOWUP]
+        self.assertEqual(self.metadata[FOLLOWUP]['validation_state'], 'complete')
+        self.assertEqual(Counter(row['generation_status'] for row in rows),
+                         {'saved_package': 3, 'timed_out': 3, 'generation_failed': 3})
+        eligible = [row for row in rows if row['eligibility'] == 'eligible']
+        self.assertEqual(len(eligible), 4)
+        self.assertEqual(sum(row['eligibility'] == 'no_reference_checks' for row in rows), 5)
+        for field in ('base_status', 'additional_status'):
+            self.assertEqual([row['task_id'] for row in eligible if row[field] == 'pass'], ['83'])
+        for field, total in [('total_input_tokens', 15359637),
+                             ('total_output_tokens', 2674631),
+                             ('total_cache_read_tokens', 4842752)]:
+            self.assertEqual(sum(int(row[field]) for row in rows), total)
+
+    def test_saved_recipe_exports(self):
+        recipes = ROOT / 'recipes'
+        with (recipes / 'index.csv').open(newline='', encoding='utf-8') as stream:
+            entries = list(csv.DictReader(stream))
+        expected = {(row['cohort'], row['task_id']): row['package'] for row in self.rows
+                    if row['generation_status'] == 'saved_package'}
+        self.assertEqual(len(entries), 128)
+        self.assertEqual({(row['cohort'], row['task_id']): row['package'] for row in entries}, expected)
+        for row in entries:
+            rel = f"{row['cohort']}/{row['task_id']}/package.nix"
+            self.assertEqual(row['path'], rel)
+            self.assertEqual(hashlib.sha256((recipes / rel).read_bytes()).hexdigest(), row['sha256'])
+        self.assertEqual({p.relative_to(recipes).as_posix() for p in recipes.rglob('package.nix')},
+                         {row['path'] for row in entries})
+
+    def test_archived_nano_task_join(self):
+        with (ROOT / 'results/nano-matched-archive.csv').open(newline='', encoding='utf-8') as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows), 50)
+        self.assertEqual({row['task_id']: row['package_name'] for row in rows}, self.tasks)
+        self.assertEqual(Counter((row['archived_saved'], row['fresh_saved']) for row in rows),
+                         {('true', 'true'): 29, ('true', 'false'): 5,
+                          ('false', 'true'): 5, ('false', 'false'): 11})
+        self.assertAlmostEqual(sum(float(row['archived_session_seconds']) for row in rows),
+                               26677.791, places=3)
 
 
 if __name__ == '__main__':

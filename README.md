@@ -2,7 +2,7 @@
 
 This repository accompanies a partial replication of the evaluation protocol in [Table 4 of Vibenix](https://arxiv.org/abs/2610.24712v2). We ran Sol, Luna, and nano on the same 50 NixBench tasks and evaluated their outputs separately from generation. It is not a rerun of the full benchmark or a comparison in which only the model changed.
 
-**Read the report:** [Word](report/vibenix-table4-research-report.docx) · [Markdown](report/vibenix-table4-research-report.md)
+**Read the report:** [PDF](report/vibenix-table4-research-report.pdf) · [LaTeX source](report/vibenix-table4-research-report.tex)
 
 **Inspect the evidence:** [Task outcomes](results/task-outcomes.csv) · [Cohort status and dates](results/cohorts.json) · [Resource accounting](results/resource-accounting.json)
 
@@ -18,7 +18,7 @@ The three configurations had the same 37 reference-eligible tasks. The other 13 
 
 We repaired failures in token accounting, build diagnostics, and cleanup, then ran **separate recovery attempts on selected tasks**. Counting success on either attempt, Sol reached **46/50 saves and 32/37 passes** on each validation measure; Luna reached **41/50 and 29/37**. These are cumulative, multi-attempt results, not revised original scores. The report explains the `openai-harmony` tokenizer crash and why the gains cannot be attributed to the patch alone.
 
-Nano’s nine-task follow-up at **32,768 tokens per response** is reported separately. The manuscript and data export are dated snapshots; the latter may be newer. If validation is pending in the [cohort record](results/cohorts.json), blank validation fields are not failures or passes. No actual provider bill is asserted.
+Nano’s separate nine-task follow-up at **32,768 tokens per response** saved **3/9 recipes** and passed **1/4 eligible tasks** on both validation measures. `kserve-storage` was the sole pass. Two other saves had no reference checks. See the [follow-up report](results/supporting/nano-budget32k-final-report.md) and [task-level accounting](results/supporting/nano-budget32k-final-accounting.json). These results leave the initial 50-task scores unchanged. Actual provider billing was not verified.
 
 ## Reproduce the tables
 
@@ -36,6 +36,7 @@ python -I tests/test_public_results.py
 | [`configs/`](configs/) | Recorded settings and study configurations |
 | [`results/`](results/) | Sanitized outcome rows, cohort timestamps, and resource subtotals |
 | [`scripts/`](scripts/) and [`tests/`](tests/) | Study implementation, accounting and validator helpers, and regression tests |
-| [`patches/`](patches/) | Environment and harness changes applied to the pinned public source |
+| [`patches/`](patches/) | Recorded environment and harness patches, with checksums |
+| [`recipes/`](recipes/) | Saved package recipes from the initial, recovery, and follow-up runs |
 
 See [Reproduction and code guide](docs/reproduction.md) for the software revisions, the test commands, and the distinction between what can be rerun from this repository and what depended on the original deployment.
