@@ -1,4 +1,4 @@
-"""Recompute study tables from the public task-level export; no provider calls."""
+"""Recompute outcome summaries from the public task-level export; no provider calls."""
 import csv
 from collections import Counter
 from pathlib import Path
@@ -50,7 +50,7 @@ def summarize(rows):
 
 def main():
     rows = read_rows()
-    original, cumulative, followup, validated = summarize(rows)
+    original, cumulative, followup, classified = summarize(rows)
     for heading, groups in [('Original/effective cohorts', original), ('Original or recovery (cumulative)', cumulative)]:
         print(heading)
         print('| Configuration | Saved | Base | Additional |\n|---|---:|---:|---:|')
@@ -58,9 +58,9 @@ def main():
             print(f'| {name} | {saved}/{total} | {base}/{eligible} | {extra}/{eligible} |')
         print()
     print('Separate 32k follow-up:', ', '.join(f'{k}={v}' for k, v in sorted(followup.items())))
-    print(f'Validation records available: {validated}/{sum(followup.values())}')
+    print(f'Eligibility classifications available: {classified}/{sum(followup.values())}')
     eligible = [row for row in rows if row['cohort'] == FOLLOWUP and row['eligibility'] == 'eligible']
-    if validated == sum(followup.values()) and eligible:
+    if classified == sum(followup.values()) and eligible:
         for label, field in [('Base', 'base_status'), ('Additional', 'additional_status')]:
             print(f'{label} passes: {sum(row[field] == "pass" for row in eligible)}/{len(eligible)} eligible')
 

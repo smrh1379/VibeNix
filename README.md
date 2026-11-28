@@ -20,9 +20,11 @@ We repaired failures in token accounting, build diagnostics, and cleanup, then r
 
 Nano’s separate nine-task follow-up at **32,768 tokens per response** saved **3/9 recipes** and passed **1/4 eligible tasks** on both validation measures. `kserve-storage` was the sole pass. Two other saves had no reference checks. See the [follow-up report](results/supporting/nano-budget32k-final-report.md) and [task-level accounting](results/supporting/nano-budget32k-final-accounting.json). These results leave the initial 50-task scores unchanged. Actual provider billing was not verified.
 
-## Reproduce the tables
+## Recompute the outcome summaries
 
-Python 3.11 or later is sufficient for the offline analysis. It does not need Nix, credentials, or model calls.
+The offline summarizer reproduces the initial, cumulative recovery, and response-budget outcome summaries. It needs Python 3.11 or later, but no Nix installation, credentials, or model calls.
+
+Timing, token, and reference-pricing tables are supplied separately as [resource accounting](results/resource-accounting.json) and [supporting JSON](results/supporting/final-timing-token-pricing-comparison.json). The outcome summarizer does not regenerate those tables.
 
 ```console
 python -I scripts/summarize_public_results.py

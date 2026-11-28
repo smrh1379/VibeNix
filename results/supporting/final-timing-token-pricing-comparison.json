@@ -1,9 +1,24 @@
 {
   "calculated_utc": "2026-11-25T05:12:34.101853+00:00",
+  "scope": "Original timing and pricing analysis with the later Luna usage correction recorded separately. Reference pricing is illustrative, not verified billing.",
+  "luna_interruption_accounting_correction": {
+    "extra_archived_logs": 6,
+    "extra_recorded_input": 427539,
+    "extra_recorded_output": 17333,
+    "runner_time_correction": null,
+    "scope": "The archived partial records add known tokens, but not verified runner time. The pre-correction runner-time subtotal is preserved below."
+  },
   "median_sol_session_change_pct": 1.4078821214108972,
   "models": {
     "luna": {
-      "all_in_known": {
+      "corrected_combined_known": {
+        "input": 7308958,
+        "output": 221291,
+        "reference_usd": 0.8415413,
+        "runner_seconds": null,
+        "total": 7530249
+      },
+      "all_in_known_before_interruption_correction": {
         "cost_per_base_pass_known": 0.02724554827586207,
         "cost_per_saved_known": 0.019271241463414635,
         "input": 6881419,

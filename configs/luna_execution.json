@@ -1,0 +1,55 @@
+{
+  "run_label": "luna-remote-v1",
+  "condition": "original",
+  "status": "complete",
+  "purpose": "Sanitized record of the executed 50-task Luna cohort, not a launch configuration. The local pilot and selected recovery have separate records.",
+  "task_count": 50,
+  "task_order": "Frozen selection order, with one active task at a time",
+  "model_id": "cx/gpt-6-luna[1m]",
+  "api_mode": "chat",
+  "serving_route": "Private OpenAI-compatible gateway; underlying weights, context capacity, and billing not independently verified",
+  "model_settings": {
+    "parallel_tool_calls": false,
+    "max_tokens_per_response": 8192,
+    "temperature": null,
+    "reasoning_effort": "not explicitly set"
+  },
+  "sources": {
+    "vibenix_commit": "9f5bac88d5e80166cbcfb9b0f24555110e845624",
+    "vibepkgs_commit": "9caa6dec2d87c326ae3ec87e15b613edc3a4b353",
+    "sample": "../protocol/selected_tasks.csv",
+    "agent_settings": "optimized_vibenix_settings.json",
+    "environment_patch": "../patches/luna-environment.patch",
+    "patch_checksums": "../patches/SHA256SUMS"
+  },
+  "generation_limits": {
+    "build_iterations": 20,
+    "nix_build_timeout_seconds": 420,
+    "agent_session_timeout_seconds": 3600,
+    "outer_runner_timeout_seconds": 3900,
+    "terminate_grace_seconds": 15
+  },
+  "execution_environment": {
+    "nix_daemon": true,
+    "nix_sandbox": true,
+    "nix_sandbox_fallback": false,
+    "nix_max_jobs": 1,
+    "nix_cores": 2,
+    "per_task_home": true,
+    "shared_cache": true,
+    "cache_note": "No per-task cold reset; store state was not matched across configurations.",
+    "isolation_transition": "The first 18 terminal outcomes were retained from before the build-identity fix; dedicated build identities were verified before resuming.",
+    "interruptions": "Interrupted starts were archived separately; the 50 effective task outcomes are not a count of every start."
+  },
+  "reference_validation": {
+    "separate_from_generation": true,
+    "eligibility_timeout_seconds": 60,
+    "base_timeout_seconds": 360,
+    "additional_timeout_seconds": 120,
+    "outer_evaluator_timeout_seconds": 900,
+    "historical_source_preparation_nix_client": "2.28.3"
+  },
+  "outcomes": "../results/cohorts.json",
+  "task_outcomes": "../results/task-outcomes.csv",
+  "credentials_included": false
+}

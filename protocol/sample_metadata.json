@@ -1,5 +1,15 @@
 {
-  "status": "Frozen proposed sample; no new model calls or Nix builds",
+  "status": "Frozen task selection; completed execution outcomes are published separately",
+  "execution_summary": {
+    "primary_configurations": 3,
+    "primary_attempts": 150,
+    "recovery_attempts": 24,
+    "response_budget_attempts": 9,
+    "task_outcome_records": 183,
+    "outcomes": "../results/task-outcomes.csv",
+    "counting_unit": "One effective outcome per task and condition; separately logged interruptions and replacement starts can make the number of actual starts higher."
+  },
+  "historical_plan": "historical/sample_metadata.json",
   "seed": "vibenix-table4-2026-11-10-v1",
   "sample_size": 50,
   "population_size": 267,
@@ -67,8 +77,6 @@
   ],
   "pilot_rule": "Pilot may count toward main sample only if protocol is unchanged. Otherwise label pilot separately and rerun affected tasks after protocol freeze.",
   "extension_rule": "Use the same complete ranking for 100 or 267 tasks; do not replace failures",
-  "trial_count": 250,
   "metadata_only": "Reference recipes and historical outcomes must not be provided to the generation agent",
-  "selected_tasks_sha256": "6e61160bc77c064844bdb891e219226c231ad1010a0ee92e76ed73be42690894",
-  "planned_trials_sha256": "745cbee46f72e86464d5476a4fa92c66db54cb24b0500eb987114caadc6deaa5"
+  "selected_tasks_sha256": "6e61160bc77c064844bdb891e219226c231ad1010a0ee92e76ed73be42690894"
 }
